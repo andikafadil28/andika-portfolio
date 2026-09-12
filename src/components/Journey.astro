@@ -1,0 +1,198 @@
+---
+const journey = [
+  {
+    period: "2018—2022",
+    title: "Teknik Informatika",
+    place: "Universitas Amikom Yogyakarta",
+    description:
+      "Membangun fondasi pendidikan di bidang teknologi informasi dan pengembangan perangkat lunak.",
+  },
+  {
+    period: "2023—Sekarang",
+    title: "IT Support",
+    place: "RSU Sakina Idaman Yogyakarta",
+    description:
+      "Menangani troubleshooting hardware dan software, jaringan, dukungan sistem rumah sakit, maintenance, serta inventaris IT.",
+  },
+  {
+    period: "2025",
+    title: "Mulai membangun",
+    place: "Project web mandiri",
+    description:
+      "Mulai aktif mengubah ide dan kebutuhan sederhana menjadi aplikasi web yang dapat digunakan.",
+  },
+  {
+    period: "2026",
+    title: "Fokus full-stack",
+    place: "Project dan pembelajaran mandiri",
+    description:
+      "Memperdalam full-stack web development melalui project nyata, dokumentasi, dan AI-assisted learning.",
+  },
+];
+---
+
+<section
+  id="perjalanan"
+  class="journey section"
+  aria-labelledby="journey-title"
+>
+  <div class="container">
+    <header class="journey__header">
+      <p>06 / Perjalanan</p>
+
+      <div>
+        <h2 id="journey-title">Belajar lewat proses.</h2>
+        <p>
+          Setiap tahap memberi konteks baru tentang teknologi, kebutuhan
+          pengguna, dan cara membangun solusi yang lebih berguna.
+        </p>
+      </div>
+    </header>
+
+    <ol class="journey__timeline">
+      {
+        journey.map((item, index) => (
+          <li>
+            <div class="journey__marker">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </div>
+
+            <article>
+              <p class="journey__period">{item.period}</p>
+              <h3>{item.title}</h3>
+              <p class="journey__place">{item.place}</p>
+              <p class="journey__description">{item.description}</p>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey {
+    scroll-margin-top: 5rem;
+  }
+
+  .journey__header {
+    display: grid;
+    margin-block-end: clamp(4rem, 8vw, 7rem);
+    grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+    gap: 2rem;
+  }
+
+  .journey__header > p {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .journey__header h2 {
+    max-width: 11ch;
+    font-size: clamp(2.6rem, 5vw, 4.75rem);
+  }
+
+  .journey__header div > p {
+    max-width: 40rem;
+    margin-block-start: 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+
+  .journey__timeline {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  .journey__timeline > li {
+    position: relative;
+    min-height: 20rem;
+    padding: 2.75rem clamp(1rem, 2.5vw, 2rem) 1rem;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .journey__timeline > li:not(:first-child) {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .journey__marker {
+    position: absolute;
+    inset-block-start: -1rem;
+    inset-inline-start: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  .journey__marker span {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-size: 0.65rem;
+    font-weight: 800;
+    place-items: center;
+  }
+
+  .journey__period {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .journey__timeline h3 {
+    margin-block-start: 1rem;
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+  }
+
+  .journey__place {
+    margin-block-start: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .journey__description {
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 64rem) {
+    .journey__timeline {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 3rem;
+    }
+
+    .journey__timeline > li {
+      min-height: 17rem;
+    }
+
+    .journey__timeline > li:nth-child(odd) {
+      border-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .journey__header,
+    .journey__timeline {
+      grid-template-columns: 1fr;
+    }
+
+    .journey__timeline {
+      gap: 3rem;
+    }
+
+    .journey__timeline > li {
+      min-height: auto;
+      padding-block-end: 2rem;
+      border-inline-start: 0;
+    }
+  }
+</style>

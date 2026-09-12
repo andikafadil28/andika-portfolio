@@ -1,0 +1,329 @@
+---
+import { Image } from "astro:assets";
+import heroImage from "../assets/images/profile/andika-hero.png";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Full-Stack Developer / Indonesia</p>
+
+      <h1 id="hero-title">
+        <span>Belajar,</span>
+        <span>membangun,</span>
+        <span class="hero__title-accent">berkembang.</span>
+      </h1>
+
+      <p class="hero__description">
+        Saya seorang Full-Stack Developer dari Indonesia yang belajar melalui
+        project nyata, dokumentasi, dan eksplorasi teknologi untuk membangun
+        solusi web yang berguna.
+      </p>
+
+      <div class="hero__actions">
+        <a class="hero__button hero__button--primary" href="#project">
+          Lihat Project
+          <span aria-hidden="true">↘</span>
+        </a>
+
+        <a class="hero__button hero__button--secondary" href="#kontak">
+          Hubungi Saya
+        </a>
+      </div>
+
+      <p class="hero__status">
+        <span aria-hidden="true"></span>
+        Terbuka untuk kolaborasi dan project menarik
+      </p>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__shape" aria-hidden="true"></div>
+      <div class="hero__dots" aria-hidden="true"></div>
+
+      <svg
+        class="hero__curve"
+        aria-hidden="true"
+        viewBox="0 0 200 120"
+        fill="none"
+      >
+        <path d="M8 108C42 19 117 4 192 34"></path>
+      </svg>
+
+      <Image
+        class="hero__image"
+        src={heroImage}
+        alt="M Andika Fadhil Eka Putra"
+        widths={[400, 600, 800]}
+        sizes="(max-width: 48rem) 90vw, 45vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 5rem);
+    overflow: clip;
+  }
+
+  .hero__inner {
+    display: grid;
+    min-height: calc(100svh - 5rem);
+    padding-block: clamp(3rem, 7vw, 6rem);
+    align-items: center;
+    grid-template-columns: minmax(0, 1.05fr) minmax(22rem, 0.95fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    animation: hero-enter 700ms ease both;
+  }
+
+  .hero__eyebrow {
+    display: flex;
+    margin-block-end: 1.5rem;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .hero__eyebrow::before {
+    width: 2.5rem;
+    height: 0.15rem;
+    background: var(--color-accent);
+    content: "";
+  }
+
+  h1 {
+    max-width: 8ch;
+    font-size: clamp(3.8rem, 8vw, 7.8rem);
+  }
+
+  h1 span {
+    display: block;
+  }
+
+  .hero__title-accent {
+    color: var(--color-accent);
+  }
+
+  .hero__description {
+    max-width: 40rem;
+    margin-block-start: 2rem;
+    color: var(--color-text-muted);
+    font-size: clamp(1rem, 1.4vw, 1.18rem);
+  }
+
+  .hero__actions {
+    display: flex;
+    margin-block-start: 2.25rem;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero__button {
+    display: inline-flex;
+    min-height: 3.25rem;
+    padding-inline: 1.35rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    font-size: 0.92rem;
+    font-weight: 750;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .hero__button:hover {
+    transform: translateY(-0.2rem);
+  }
+
+  .hero__button--primary {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .hero__button--primary:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .hero__button--secondary {
+    border-color: var(--color-border);
+    background: transparent;
+  }
+
+  .hero__button--secondary:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .hero__status {
+    display: flex;
+    margin-block-start: 2rem;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .hero__status span {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #25b66f;
+    box-shadow: 0 0 0 0.3rem rgb(37 182 111 / 14%);
+  }
+
+  .hero__visual {
+    position: relative;
+    min-height: clamp(30rem, 52vw, 43rem);
+    align-self: end;
+    isolation: isolate;
+  }
+
+  .hero__shape {
+    position: absolute;
+    z-index: -2;
+    width: 82%;
+    aspect-ratio: 0.88;
+    inset-inline-start: 11%;
+    inset-block-end: 2%;
+    border-radius: 48% 52% 38% 62% / 56% 36% 64% 44%;
+    background: var(--color-accent);
+    transform: rotate(-6deg);
+    animation: shape-drift 7s ease-in-out infinite alternate;
+  }
+
+  .hero__dots {
+    position: absolute;
+    z-index: -1;
+    width: 8rem;
+    height: 8rem;
+    inset-block-start: 9%;
+    inset-inline-end: 0;
+    background-image: radial-gradient(
+      circle,
+      var(--color-text-muted) 1.3px,
+      transparent 1.5px
+    );
+    background-size: 0.8rem 0.8rem;
+    opacity: 0.45;
+  }
+
+  .hero__curve {
+    position: absolute;
+    z-index: 2;
+    width: 11rem;
+    inset-block-start: 9%;
+    inset-inline-start: -5%;
+    stroke: var(--color-text);
+    stroke-linecap: round;
+    stroke-width: 1.5;
+  }
+
+  .hero__image {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: grayscale(1) contrast(1.04);
+    transform: scaleX(-1);
+  }
+
+  @keyframes hero-enter {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes shape-drift {
+    from {
+      transform: rotate(-6deg) translateY(0);
+    }
+
+    to {
+      transform: rotate(-3deg) translateY(-0.75rem);
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.8fr);
+    }
+
+    h1 {
+      font-size: clamp(3.6rem, 7.5vw, 6rem);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero__inner {
+      min-height: auto;
+      padding-block-start: 4rem;
+      padding-block-end: 0;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 11.5vw, 4.75rem);
+    }
+
+    .hero__visual {
+      width: min(100%, 34rem);
+      min-height: clamp(27rem, 125vw, 38rem);
+      margin-inline: auto;
+    }
+
+    .hero__curve {
+      width: 8rem;
+      inset-inline-start: 0;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .hero__actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero__button {
+      width: 100%;
+    }
+
+    .hero__status {
+      align-items: flex-start;
+    }
+
+    .hero__status span {
+      margin-block-start: 0.35rem;
+      flex: 0 0 auto;
+    }
+  }
+</style>

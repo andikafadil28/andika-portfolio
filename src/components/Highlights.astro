@@ -1,0 +1,142 @@
+---
+const highlights = [
+  {
+    value: "05",
+    label: "Project terkurasi",
+    description: "Aplikasi web yang dibangun dari kebutuhan dan proses nyata.",
+  },
+  {
+    value: "2023",
+    label: "Mulai sebagai IT Support",
+    description: "Menangani perangkat, jaringan, dan dukungan sistem rumah sakit.",
+  },
+  {
+    value: "2025",
+    label: "Mulai membangun aplikasi",
+    description: "Mengembangkan project web mandiri sambil terus memperdalam full-stack.",
+  },
+];
+---
+
+<section class="highlights section" aria-labelledby="highlights-title">
+  <div class="container">
+    <header class="highlights__header">
+      <p>01 / Highlights</p>
+      <h2 id="highlights-title">Proses yang terus bertumbuh.</h2>
+    </header>
+
+    <dl class="highlights__grid">
+      {
+        highlights.map((item) => (
+          <div class="highlight">
+            <dt>
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </dt>
+            <dd>{item.description}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .highlights {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .highlights__header {
+    display: grid;
+    margin-block-end: clamp(3rem, 6vw, 5rem);
+    grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .highlights__header p {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .highlights__header h2 {
+    max-width: 11ch;
+    font-size: clamp(2.6rem, 5vw, 4.75rem);
+  }
+
+  .highlights__grid {
+    display: grid;
+    margin: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .highlight {
+    position: relative;
+    min-height: 16rem;
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .highlight:not(:first-child) {
+    border-inline-start: 1px solid var(--color-border);
+  }
+
+  .highlight::before {
+    position: absolute;
+    width: 0.65rem;
+    height: 0.65rem;
+    inset-block-start: -0.35rem;
+    inset-inline-start: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 50%;
+    background: var(--color-accent);
+    content: "";
+  }
+
+  .highlight dt {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .highlight strong {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 6vw, 5.25rem);
+    line-height: 0.85;
+    letter-spacing: -0.07em;
+  }
+
+  .highlight dt span {
+    font-size: 1rem;
+    font-weight: 750;
+  }
+
+  .highlight dd {
+    max-width: 24rem;
+    margin-block-start: 1.25rem;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 48rem) {
+    .highlights__header {
+      grid-template-columns: 1fr;
+    }
+
+    .highlights__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .highlight {
+      min-height: auto;
+      padding-block: 2.5rem;
+    }
+
+    .highlight:not(:first-child) {
+      border-inline-start: 0;
+    }
+  }
+</style>

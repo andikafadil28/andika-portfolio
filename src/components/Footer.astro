@@ -1,0 +1,135 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <a href="#top" aria-label="DIKA, kembali ke awal halaman">
+        DIKA<span aria-hidden="true">.</span>
+      </a>
+      <p>Full-Stack Developer dari Indonesia.</p>
+    </div>
+
+    <nav class="footer__navigation" aria-label="Navigasi footer">
+      <a href="mailto:andikafadil28@gmail.com">Email</a>
+      <a
+        href="https://www.linkedin.com/in/andika-fadhil-eka-putra-a05b2a1ba/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        LinkedIn
+        <span class="visually-hidden">, buka di tab baru</span>
+      </a>
+      <a
+        href="https://github.com/andikafadil28"
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub
+        <span class="visually-hidden">, buka di tab baru</span>
+      </a>
+    </nav>
+
+    <div class="footer__bottom">
+      <p>© {year} M Andika Fadhil Eka Putra</p>
+      <a href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-block: clamp(4rem, 7vw, 6rem) 2rem;
+    border-block-start: 1px solid rgb(255 255 255 / 12%);
+    background: #050c16;
+    color: #f4f1e8;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .footer__brand > a {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.85;
+    letter-spacing: -0.07em;
+    text-decoration: none;
+  }
+
+  .footer__brand > a span {
+    color: #5f83ff;
+  }
+
+  .footer__brand p {
+    margin-block-start: 1.5rem;
+    color: #a7b0c0;
+    font-size: 0.95rem;
+  }
+
+  .footer__navigation {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .footer__navigation a {
+    min-width: 10rem;
+    padding-block: 0.65rem;
+    border-block-end: 1px solid rgb(255 255 255 / 18%);
+    color: #a7b0c0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      padding-inline var(--transition-fast);
+  }
+
+  .footer__navigation a:hover {
+    padding-inline-start: 0.4rem;
+    border-color: #5f83ff;
+    color: #f4f1e8;
+  }
+
+  .footer__bottom {
+    display: flex;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid rgb(255 255 255 / 18%);
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: #a7b0c0;
+    font-size: 0.75rem;
+  }
+
+  .footer__bottom a {
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer__bottom a:hover {
+    color: #f4f1e8;
+  }
+
+  @media (max-width: 40rem) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .footer__navigation {
+      width: 100%;
+    }
+
+    .footer__bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

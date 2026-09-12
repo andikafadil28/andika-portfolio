@@ -1,0 +1,177 @@
+---
+const contacts = [
+  {
+    label: "Email",
+    value: "andikafadil28@gmail.com",
+    href: "mailto:andikafadil28@gmail.com",
+    external: false,
+  },
+  {
+    label: "LinkedIn",
+    value: "Mari terhubung",
+    href: "https://www.linkedin.com/in/andika-fadhil-eka-putra-a05b2a1ba/",
+    external: true,
+  },
+  {
+    label: "GitHub",
+    value: "@andikafadil28",
+    href: "https://github.com/andikafadil28",
+    external: true,
+  },
+];
+---
+
+<section id="kontak" class="contact section" aria-labelledby="contact-title">
+  <div class="contact__inner container">
+    <header class="contact__header">
+      <p>07 / Kontak</p>
+
+      <div>
+        <h2 id="contact-title">Punya ide atau ingin bertukar cerita?</h2>
+        <p>
+          Saya terbuka untuk berdiskusi tentang teknologi, project, dan proses
+          membangun solusi web. Mari terhubung melalui email atau LinkedIn.
+        </p>
+      </div>
+    </header>
+
+    <ul class="contact__links">
+      {
+        contacts.map((contact) => (
+          <li>
+            <a
+              href={contact.href}
+              target={contact.external ? "_blank" : undefined}
+              rel={contact.external ? "noreferrer" : undefined}
+            >
+              <span class="contact__label">{contact.label}</span>
+              <span class="contact__value">{contact.value}</span>
+              <span class="contact__arrow" aria-hidden="true">↗</span>
+              {contact.external && (
+                <span class="visually-hidden">, buka di tab baru</span>
+              )}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--color-contact-background);
+    color: var(--color-contact-text);
+    scroll-margin-top: 5rem;
+  }
+
+  .contact__header {
+    display: grid;
+    margin-block-end: clamp(4rem, 8vw, 7rem);
+    grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+    gap: 2rem;
+  }
+
+  .contact__header > p {
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .contact__header h2 {
+    max-width: 12ch;
+    font-size: clamp(2.75rem, 5.5vw, 5.25rem);
+  }
+
+  .contact__header div > p {
+    max-width: 42rem;
+    margin-block-start: 1.5rem;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+  }
+
+  .contact__links {
+    padding: 0;
+    margin: 0;
+    border-block-start: 1px solid currentColor;
+    list-style: none;
+  }
+
+  .contact__links li {
+    border-block-end: 1px solid currentColor;
+  }
+
+  .contact__links a {
+    display: grid;
+    min-height: 6.5rem;
+    padding-inline: 1rem;
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    text-decoration: none;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      padding-inline var(--transition-fast);
+  }
+
+  .contact__links a:hover {
+    padding-inline: 1.5rem;
+    background: var(--color-contact-text);
+    color: var(--color-contact-background);
+  }
+
+  .contact__links a:focus-visible {
+    outline-color: var(--color-contact-text);
+  }
+
+  .contact__label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .contact__value {
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .contact__arrow {
+    font-size: 1.75rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .contact__links a:hover .contact__arrow {
+    transform: translate(0.25rem, -0.25rem);
+  }
+
+  @media (max-width: 48rem) {
+    .contact__header {
+      grid-template-columns: 1fr;
+    }
+
+    .contact__links a {
+      min-height: 7rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem 1rem;
+    }
+
+    .contact__label {
+      grid-column: 1 / -1;
+      align-self: end;
+    }
+
+    .contact__value,
+    .contact__arrow {
+      align-self: start;
+    }
+
+    .contact__links a:hover {
+      padding-inline: 1rem;
+    }
+  }
+</style>

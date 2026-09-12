@@ -1,0 +1,158 @@
+<section id="tentang" class="about section" aria-labelledby="about-title">
+  <div class="about__inner container">
+    <header class="about__header">
+      <p>02 / Tentang</p>
+      <h2 id="about-title">Saya Dika.</h2>
+    </header>
+
+    <div class="about__content">
+      <dl class="about__identity">
+        <div>
+          <dt>Nama</dt>
+          <dd>M Andika Fadhil Eka Putra</dd>
+        </div>
+        <div>
+          <dt>Peran</dt>
+          <dd>Full-Stack Developer</dd>
+        </div>
+        <div>
+          <dt>Basis</dt>
+          <dd>Indonesia</dd>
+        </div>
+      </dl>
+
+      <div class="about__copy">
+        <p>
+          Sehari-hari saya bekerja sebagai IT Support, sementara di luar
+          pekerjaan saya menikmati proses belajar dan membangun aplikasi web
+          dari ide-ide sederhana.
+        </p>
+
+        <p>
+          Berbekal latar belakang Teknik Informatika, saya mulai aktif membuat
+          aplikasi pada 2025 dan mendalaminya lebih serius sejak 2026 melalui
+          project mandiri, dokumentasi, serta AI sebagai partner belajar.
+        </p>
+
+        <p class="about__statement">
+          Bagi saya, coding bukan cuma soal teknologi, tetapi tentang membuat
+          sesuatu yang benar-benar berguna.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    overflow: clip;
+    scroll-margin-top: 5rem;
+  }
+
+  .about::after {
+    position: absolute;
+    z-index: -1;
+    inset-inline-end: -0.08em;
+    inset-block-end: -0.32em;
+    color: var(--color-surface);
+    content: "D";
+    font-family: var(--font-display);
+    font-size: clamp(18rem, 42vw, 42rem);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .about__inner {
+    position: relative;
+  }
+
+  .about__header {
+    display: block;
+    margin-block-end: clamp(3.5rem, 7vw, 6rem);
+  }
+
+  .about__header > p {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .about__header h2 {
+    max-width: 10ch;
+    margin-block-start: 1rem;
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+  }
+
+  .about__content {
+    display: grid;
+    grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+
+  .about__identity {
+    margin: 0;
+    align-self: start;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .about__identity div {
+    padding-block: 1rem;
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .about__identity dt {
+    margin-block-end: 0.3rem;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .about__identity dd {
+    font-size: 0.95rem;
+    font-weight: 650;
+  }
+
+  .about__copy {
+    max-width: 47rem;
+  }
+
+  .about__copy > p {
+    color: var(--color-text-muted);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    line-height: 1.55;
+  }
+
+  .about__copy > p + p {
+    margin-block-start: 1.5rem;
+  }
+
+  .about__copy .about__statement {
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+    padding-inline-start: clamp(1.25rem, 3vw, 2.5rem);
+    border-inline-start: 0.35rem solid var(--color-accent);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+
+  @media (max-width: 48rem) {
+    .about__content {
+      grid-template-columns: 1fr;
+    }
+
+    .about__content {
+      gap: 3rem;
+    }
+
+    .about__identity {
+      max-width: 28rem;
+    }
+  }
+</style>

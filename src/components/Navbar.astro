@@ -1,0 +1,296 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+const navigation = [
+  { label: "Tentang", href: "#tentang" },
+  { label: "Skill", href: "#skill" },
+  { label: "Project", href: "#project" },
+  { label: "Perjalanan", href: "#perjalanan" },
+  { label: "Kontak", href: "#kontak" },
+];
+---
+
+<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+<header class="site-header" data-site-header>
+  <nav class="navbar container" aria-label="Navigasi utama">
+    <a class="navbar__brand" href="#top" aria-label="DIKA, kembali ke awal halaman">
+      DIKA<span aria-hidden="true">.</span>
+    </a>
+
+    <div class="navbar__menu" id="primary-navigation" data-navigation>
+      <ul class="navbar__links">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="navbar__controls">
+      <ThemeToggle />
+
+      <button
+        class="navbar__toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-controls="primary-navigation"
+        aria-expanded="false"
+        data-navigation-toggle
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-site-header]");
+  const menu = document.querySelector<HTMLElement>("[data-navigation]");
+  const toggle = document.querySelector<HTMLButtonElement>(
+    "[data-navigation-toggle]",
+  );
+
+  const setMenuState = (isOpen: boolean) => {
+    if (!menu || !toggle) return;
+
+    menu.toggleAttribute("data-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    toggle.setAttribute(
+      "aria-label",
+      isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
+    );
+  };
+
+  toggle?.addEventListener("click", () => {
+    const shouldOpen = toggle.getAttribute("aria-expanded") !== "true";
+
+    setMenuState(shouldOpen);
+
+    if (shouldOpen) {
+      menu?.querySelector<HTMLAnchorElement>("a")?.focus();
+    }
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuState(false));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      toggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      setMenuState(false);
+      toggle.focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      toggle?.getAttribute("aria-expanded") === "true" &&
+      event.target instanceof Node &&
+      !header?.contains(event.target)
+    ) {
+      setMenuState(false);
+    }
+  });
+
+  window.matchMedia("(min-width: 52.0625rem)").addEventListener("change", (event) => {
+    if (event.matches) setMenuState(false);
+  });
+</script>
+
+<style>
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-small);
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  .site-header {
+    position: sticky;
+    z-index: 50;
+    inset-block-start: 0;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in srgb, var(--color-background) 84%, transparent);
+    backdrop-filter: blur(1rem);
+  }
+
+  .navbar {
+    position: relative;
+    display: grid;
+    min-height: 5rem;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .navbar__brand {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    text-decoration: none;
+  }
+
+  .navbar__brand span {
+    color: var(--color-accent);
+  }
+
+  .navbar__menu {
+    justify-self: end;
+  }
+
+  .navbar__links {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2rem);
+    list-style: none;
+  }
+
+  .navbar__links a {
+    position: relative;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .navbar__links a::after {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: -0.35rem;
+    height: 0.13rem;
+    background: var(--color-accent);
+    content: "";
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-fast);
+  }
+
+  .navbar__links a:hover,
+  .navbar__links a:focus-visible {
+    color: var(--color-text);
+  }
+
+  .navbar__links a:hover::after,
+  .navbar__links a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .navbar__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .navbar__toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    place-content: center;
+    gap: 0.35rem;
+  }
+
+  .navbar__toggle span {
+    display: block;
+    width: 1.15rem;
+    height: 0.12rem;
+    background: currentColor;
+    transition:
+      transform var(--transition-fast),
+      opacity var(--transition-fast);
+  }
+
+  .navbar__toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(0.235rem) rotate(45deg);
+  }
+
+  .navbar__toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-0.235rem) rotate(-45deg);
+  }
+
+  @media (max-width: 52rem) {
+    .navbar {
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+    }
+
+    .navbar__toggle {
+      display: grid;
+    }
+
+    .navbar__menu {
+      position: absolute;
+      inset-block-start: calc(100% + 0.75rem);
+      inset-inline: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-medium);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(-0.75rem);
+      visibility: hidden;
+      transition:
+        opacity var(--transition-fast),
+        transform var(--transition-fast),
+        visibility var(--transition-fast);
+    }
+
+    .navbar__menu[data-open] {
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .navbar__links {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .navbar__links a {
+      display: block;
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-small);
+      font-size: 1rem;
+    }
+
+    .navbar__links a::after {
+      display: none;
+    }
+
+    .navbar__links a:hover,
+    .navbar__links a:focus-visible {
+      background: var(--color-surface-strong);
+    }
+  }
+</style>

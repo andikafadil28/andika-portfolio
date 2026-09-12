@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#07111f"/>
+
+  <path
+    d="M865 78C1032 31 1162 119 1195 271C1226 416 1125 566 954 586C796 605 718 476 744 329C765 208 774 104 865 78Z"
+    fill="#3157c8"
+  />
+
+  <g fill="#a7b0c0" opacity=".45">
+    <circle cx="1030" cy="85" r="3"/>
+    <circle cx="1052" cy="85" r="3"/>
+    <circle cx="1074" cy="85" r="3"/>
+    <circle cx="1096" cy="85" r="3"/>
+    <circle cx="1118" cy="85" r="3"/>
+    <circle cx="1140" cy="85" r="3"/>
+    <circle cx="1030" cy="107" r="3"/>
+    <circle cx="1052" cy="107" r="3"/>
+    <circle cx="1074" cy="107" r="3"/>
+    <circle cx="1096" cy="107" r="3"/>
+    <circle cx="1118" cy="107" r="3"/>
+    <circle cx="1140" cy="107" r="3"/>
+    <circle cx="1030" cy="129" r="3"/>
+    <circle cx="1052" cy="129" r="3"/>
+    <circle cx="1074" cy="129" r="3"/>
+    <circle cx="1096" cy="129" r="3"/>
+    <circle cx="1118" cy="129" r="3"/>
+    <circle cx="1140" cy="129" r="3"/>
+  </g>
+
+  <path
+    d="M820 170C873 91 956 61 1046 75"
+    fill="none"
+    stroke="#f4f1e8"
+    stroke-linecap="round"
+    stroke-width="3"
+  />
+
+  <text
+    x="72"
+    y="95"
+    fill="#f4f1e8"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="38"
+    font-weight="900"
+    letter-spacing="-2"
+  >
+    DIKA<tspan fill="#5f83ff">.</tspan>
+  </text>
+
+  <text
+    x="72"
+    y="235"
+    fill="#f4f1e8"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="78"
+    font-weight="900"
+    letter-spacing="-4"
+  >
+    <tspan x="72" dy="0">Belajar,</tspan>
+    <tspan x="72" dy="82">membangun,</tspan>
+    <tspan x="72" dy="82" fill="#5f83ff">berkembang.</tspan>
+  </text>
+
+  <text
+    x="797"
+    y="350"
+    fill="#f4f1e8"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="25"
+    font-weight="800"
+    letter-spacing="3"
+  >
+    <tspan x="797" dy="0">FULL-STACK</tspan>
+    <tspan x="797" dy="38">DEVELOPER</tspan>
+  </text>
+
+  <text
+    x="797"
+    y="445"
+    fill="#f4f1e8"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="18"
+    font-weight="700"
+    letter-spacing="2"
+    opacity=".82"
+  >
+    INDONESIA
+  </text>
+
+  <line x1="72" y1="548" x2="1128" y2="548" stroke="#a7b0c0" opacity=".4"/>
+
+  <text
+    x="72"
+    y="585"
+    fill="#a7b0c0"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="18"
+  >
+    M Andika Fadhil Eka Putra
+  </text>
+
+  <text
+    x="1128"
+    y="585"
+    fill="#a7b0c0"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="18"
+    text-anchor="end"
+  >
+    port.dikadevit.my.id
+  </text>
+</svg>

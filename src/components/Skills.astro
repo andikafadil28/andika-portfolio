@@ -1,0 +1,172 @@
+---
+const skills = [
+  { name: "HTML", focus: "Struktur semantik" },
+  { name: "CSS", focus: "Responsive interface" },
+  { name: "PHP", focus: "Backend development" },
+  { name: "Laravel", focus: "Web application framework" },
+  { name: "MySQL / MariaDB", focus: "Relational database" },
+  { name: "Git", focus: "Version control" },
+  { name: "GitHub", focus: "Repository collaboration" },
+  { name: "Cloudflare", focus: "Pages, DNS, dan web platform" },
+];
+---
+
+<section id="skill" class="skills section" aria-labelledby="skills-title">
+  <div class="container">
+    <header class="skills__header">
+      <p>03 / Skill</p>
+
+      <div>
+        <h2 id="skills-title">Teknologi yang saya gunakan.</h2>
+        <p class="skills__intro">
+          Fondasi dan tools yang saya gunakan untuk membangun, mengelola, dan
+          mempublikasikan aplikasi web.
+        </p>
+      </div>
+    </header>
+
+    <ol class="skills__list">
+      {
+        skills.map((skill, index) => (
+          <li>
+            <span class="skills__number">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <h3>{skill.name}</h3>
+            <p>{skill.focus}</p>
+            <span class="skills__arrow" aria-hidden="true">↗</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .skills {
+    border-block: 1px solid var(--color-border);
+    background: var(--color-surface);
+    scroll-margin-top: 5rem;
+  }
+
+  .skills__header {
+    display: grid;
+    margin-block-end: clamp(3.5rem, 7vw, 6rem);
+    grid-template-columns: minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+    gap: 2rem;
+  }
+
+  .skills__header > p {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .skills__header h2 {
+    max-width: 14ch;
+    font-size: clamp(2.6rem, 5vw, 4.75rem);
+  }
+
+  .skills__intro {
+    max-width: 38rem;
+    margin-block-start: 1.5rem;
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+  }
+
+  .skills__list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    border-block-start: 1px solid var(--color-border);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  .skills__list li {
+    display: grid;
+    min-height: 7.5rem;
+    padding: 1.25rem 1rem;
+    border-block-end: 1px solid var(--color-border);
+    grid-template-areas:
+      "number title arrow"
+      "number focus arrow";
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    row-gap: 0.35rem;
+    transition:
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      padding-inline var(--transition-fast);
+  }
+
+  .skills__list li:nth-child(odd) {
+    border-inline-end: 1px solid var(--color-border);
+  }
+
+  .skills__list li:hover {
+    padding-inline: 1.5rem;
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .skills__number {
+    grid-area: number;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.1em;
+  }
+
+  .skills__list h3 {
+    grid-area: title;
+    font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  }
+
+  .skills__list p {
+    grid-area: focus;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .skills__arrow {
+    grid-area: arrow;
+    font-size: 1.5rem;
+    transition: transform var(--transition-fast);
+  }
+
+  .skills__list li:hover .skills__number,
+  .skills__list li:hover p {
+    color: var(--color-accent-contrast);
+  }
+
+  .skills__list li:hover .skills__arrow {
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  @media (max-width: 48rem) {
+    .skills__header {
+      grid-template-columns: 1fr;
+    }
+
+    .skills__list {
+      grid-template-columns: 1fr;
+    }
+
+    .skills__list li {
+      min-height: 7rem;
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    }
+
+    .skills__list li:nth-child(odd) {
+      border-inline-end: 0;
+    }
+
+    .skills__list li:hover {
+      padding-inline: 1rem;
+    }
+  }
+</style>
