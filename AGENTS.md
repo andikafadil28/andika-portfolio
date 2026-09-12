@@ -105,7 +105,8 @@ Jawab dalam Bahasa Indonesia.
 - Gunakan Astro sebagai framework utama dan prioritaskan output statis yang ringan, SEO-friendly, serta kompatibel dengan Cloudflare Pages.
 - Gunakan TypeScript bawaan Astro dan CSS langsung tanpa Tailwind CSS.
 - Simpan data project secara lokal dan terkurasi; jangan bergantung pada GitHub API saat runtime atau build.
-- Target deployment menggunakan custom subdomain `port.dikadevit.my.id` pada domain yang dikelola melalui Cloudflare.
+- Production live di `https://port.dikadevit.my.id` melalui Cloudflare Pages.
+- Repository GitHub: `https://github.com/andikafadil28/andika-portfolio`; branch production `main` terhubung ke automatic deployment Cloudflare Pages.
 - Jangan melakukan commit, push, konfigurasi DNS, atau deployment tanpa permintaan eksplisit user.
 
 ## Scope Konten
@@ -174,19 +175,25 @@ Jawab dalam Bahasa Indonesia.
 - Jangan menampilkan nama pengguna/kasir nyata, nomor kendaraan, transaksi, nominal internal, alamat IP privat, credential, atau identifier operasional.
 - Screenshot laporan KantinApp dan CarWashPHP sudah dicrop sebelum area tabel sehingga hanya filter kosong yang tersisa.
 - Screenshot order KantinLaravel sudah dicrop sebelum tabel transaksi; kode order dan nama kios pada form sudah diganti menjadi `DEMO-001` dan `Kios Demo`.
-- Dashboard KantinApp yang memuat statistik operasional telah dihapus; gunakan `public/images/projects/kantin-app/dashboard.png` yang tidak memuat data transaksi.
+- Dashboard KantinApp yang memuat statistik operasional telah dihapus; gunakan `src/assets/images/projects/kantin-app/dashboard.png` yang tidak memuat data transaksi.
 - Nama file aset sudah dinormalisasi tanpa hostname, alamat IP privat, `localhost`, atau timestamp. Jangan mengembalikan file `screencapture-*` lama ke folder publik.
 
-## Rencana Implementasi
+## Status Implementasi
 
-1. Inisialisasi Astro dan struktur source tanpa menimpa dokumen atau aset yang sudah ada.
-2. Aktifkan TypeScript, `astro:assets`, data lokal, global CSS, dan design tokens.
-3. Pindahkan, rename, sanitasi, dan pilih aset gambar yang aman.
-4. Implementasikan BaseLayout, metadata SEO, favicon, dual theme, Navbar, dan mobile navigation.
-5. Implementasikan Hero, Highlights, About, Skills, Featured Projects, project tambahan, Journey, Contact, dan Footer.
-6. Tambahkan responsive behavior, keyboard navigation, focus state, semantic markup, dan reduced motion.
-7. Jalankan Astro check, production build, audit data sensitif, dan smoke test pada viewport mobile/desktop.
-8. Siapkan konfigurasi Cloudflare Pages dengan build command `npm run build` dan output `dist` tanpa melakukan deployment.
+- Seluruh section versi pertama, responsive behavior, accessibility, SEO, social preview, dual theme, dan optimasi `astro:assets` sudah diimplementasikan.
+- Quality gate terakhir: `astro check` tanpa error, `npm audit` tanpa vulnerability, production build berhasil, dan QA manual viewport umum lolos.
+- Lighthouse mobile terakhir: Performance 99, Accessibility 100, Best Practices 100, dan SEO 100.
+- Cloudflare Pages memakai build command `npm run build`, output `dist`, Node.js 24, security/cache rules dari `public/_headers`, dan custom domain aktif.
+- Semua screenshot sudah diaudit; data pada screenshot Rangkita dikonfirmasi sebagai data dummy.
+
+## Workflow Maintenance
+
+1. Ubah dan review file secara lokal.
+2. Jalankan `npm run dev`, `npm run check`, dan `npm run build`.
+3. Periksa `git status` dan `git diff`; stage hanya file yang relevan.
+4. Commit dan push ke branch `main` hanya setelah ada permintaan atau persetujuan user.
+5. Cloudflare Pages otomatis membangun dan memperbarui production setelah push ke `main`.
+6. Verifikasi deployment di `https://port.dikadevit.my.id` dan periksa log Cloudflare jika build gagal.
 
 ## Acceptance Criteria Portfolio
 

@@ -8,8 +8,9 @@
 - Brand utama: `DIKA.`; nama lengkap `M Andika Fadhil Eka Putra`.
 - Positioning: Full-Stack Developer dari Indonesia untuk personal branding.
 - Framework: Astro static-first dengan TypeScript, CSS langsung, data project lokal, dan tanpa Tailwind CSS.
-- Hosting: Cloudflare Pages.
-- Target domain: `port.dikadevit.my.id`.
+- Hosting: Cloudflare Pages dengan automatic deployment dari branch `main`.
+- Production: `https://port.dikadevit.my.id`.
+- Repository: `https://github.com/andikafadil28/andika-portfolio`.
 - Theme: light/dark dengan system preference dan persistensi pilihan user.
 - Konten: Navbar, Hero, Highlights, About, Skills, Featured Projects, project tambahan, Journey, Contact, dan Footer.
 - Sumber project: GitHub `andikafadil28`; data dan deskripsi wajib diverifikasi dari repository.
@@ -26,7 +27,7 @@
 - Referensi yang diberikan user dipakai sebagai inspirasi, bukan disalin identik.
 - Pada mobile, hero ditumpuk dan harus menjaga keterbacaan headline, CTA, serta foto.
 - Project featured memakai editorial browser frame dan collage screenshot.
-- Aset terpilih nantinya dipindahkan ke `src/assets/images` dan diproses oleh `astro:assets`.
+- Aset terpilih berada di `src/assets/images` dan diproses oleh `astro:assets` menjadi responsive WebP.
 
 # CONTENT
 
@@ -38,20 +39,22 @@
 
 # CURRENT STATUS
 
-- Planning konten, visual, copy, dan pilihan project sudah selesai.
-- Foto hero dan screenshot lima project sudah tersedia di `public/images`.
-- Semua nama aset sudah dinormalisasi tanpa hostname, IP privat, `localhost`, atau timestamp.
-- Screenshot laporan KantinApp dan CarWashPHP sudah dicrop sebelum tabel data. Screenshot order KantinLaravel sudah dicrop; kode order dan identitas kios diganti menjadi `DEMO-001` dan `Kios Demo`.
-- Dashboard KantinApp yang memuat statistik operasional telah dihapus; versi dashboard kosong tetap tersedia.
-- Dokumentasi dan sanitasi aset sudah selesai. Scaffold serta implementasi Astro belum dimulai.
+- Implementasi portfolio versi pertama sudah selesai dan live di custom domain.
+- Seluruh section, dual theme, responsive navigation, metadata SEO, social preview, favicon, dan direct contact links sudah aktif.
+- Foto hero dan screenshot lima project berada di `src/assets/images`; semua aset sudah dinormalisasi, disanitasi, dan diaudit sebelum publikasi.
+- Security/cache headers Cloudflare tersedia di `public/_headers`.
+- Quality gate terakhir: `astro check` bersih, `npm audit` menemukan 0 vulnerability, production build berhasil, dan QA manual desktop/mobile lolos.
+- Lighthouse mobile terakhir: Performance 99, Accessibility 100, Best Practices 100, dan SEO 100.
+- Repository Git memakai branch `main` dengan automatic deployment Cloudflare Pages setiap push.
 
-# NEXT IMPLEMENTATION
+# MAINTENANCE WORKFLOW
 
-1. Inisialisasi Astro dan struktur source.
-2. Pindahkan aset aman ke `src/assets/images`, rename, lalu proses melalui `astro:assets`.
-3. Bangun design system, layout, SEO, dual theme, dan seluruh section landing page.
-4. Verifikasi Astro check, build, responsive layout, accessibility, performance, serta keamanan aset.
-5. Deploy dan konfigurasi domain hanya setelah ada permintaan eksplisit.
+1. Edit dan review perubahan secara lokal.
+2. Jalankan `npm run dev`, `npm run check`, dan `npm run build`.
+3. Periksa `git status` dan `git diff`, lalu commit hanya file relevan.
+4. Push ke `origin/main` untuk memicu deployment otomatis Cloudflare Pages.
+5. Verifikasi hasil di `https://port.dikadevit.my.id` dan cek log deployment jika build gagal.
+6. Commit, push, perubahan DNS, dan deployment manual tetap memerlukan permintaan eksplisit user.
 
 # BEHAVIOR
 
