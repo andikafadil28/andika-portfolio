@@ -39,7 +39,7 @@ export const featuredProjects = [
     name: "Rangkita",
     description:
       "Rangkita adalah platform digital terpadu untuk menjual produk digital, menyediakan latihan soal seperti CPNS, membagikan artikel informatif, dan menghadirkan undangan online. Seluruh layanan dirangkai dalam satu platform agar pengguna bisa belajar, menemukan produk, dan memakai layanan digital dengan lebih praktis.",
-    technologies: ["Laravel", "PHP", "Blade", "CSS"],
+    technologies: ["Laravel", "PHP", "Blade", "Bootstrap"],
     repositoryUrl: "https://github.com/andikafadil28/rangkita",
     images: [
       {
