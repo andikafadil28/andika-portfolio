@@ -1,24 +1,34 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import { getTranslations, type Language } from "../i18n/translations";
 import "../styles/global.css";
 
 interface Props {
+  lang?: Language;
   title?: string;
   description?: string;
 }
 
 const {
+  lang = "id",
   title = "DIKA. | Full-Stack Developer",
-  description = "Portfolio M Andika Fadhil Eka Putra, Full-Stack Developer dari Indonesia.",
+  description = getTranslations(lang).meta.description,
 } = Astro.props;
 
+const t = getTranslations(lang);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
-const socialImageURL = new URL("/og-image.png", Astro.site ?? Astro.url);
+const socialImageURL = new URL(
+  lang === "id" ? "/og-image.png" : "/og-image-en.png",
+  Astro.site ?? Astro.url,
+);
+const indonesianURL = new URL("/", Astro.site ?? Astro.url);
+const englishURL = new URL("/en/", Astro.site ?? Astro.url);
+const alternateLocale = lang === "id" ? "en_US" : "id_ID";
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,11 +62,39 @@ const socialImageURL = new URL("/og-image.png", Astro.site ?? Astro.url);
         document.documentElement.dataset.theme = systemTheme;
       }
     </script>
+    {
+      lang === "id" && (
+        <script is:inline>
+          try {
+            const navigationEntry = performance.getEntriesByType(
+              "navigation",
+            )[0];
+
+            if (
+              window.location.pathname === "/" &&
+              navigationEntry instanceof PerformanceNavigationTiming &&
+              navigationEntry.type === "navigate" &&
+              localStorage.getItem("dika-language") === "en"
+            ) {
+              window.location.replace(
+                `/en/${window.location.search}${window.location.hash}`,
+              );
+            }
+          } catch {
+            // Tetap gunakan halaman Indonesia ketika storage tidak tersedia.
+          }
+        </script>
+      )
+    }
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="id" href={indonesianURL} />
+    <link rel="alternate" hreflang="en" href={englishURL} />
+    <link rel="alternate" hreflang="x-default" href={indonesianURL} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="id_ID" />
+    <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
+    <meta property="og:locale:alternate" content={alternateLocale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -64,25 +102,19 @@ const socialImageURL = new URL("/og-image.png", Astro.site ?? Astro.url);
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="DIKA. | Portfolio M Andika Fadhil Eka Putra"
-    />
+    <meta property="og:image:alt" content={t.meta.imageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImageURL} />
-    <meta
-      name="twitter:image:alt"
-      content="DIKA. | Portfolio M Andika Fadhil Eka Putra"
-    />
+    <meta name="twitter:image:alt" content={t.meta.imageAlt} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
   <body id="top">
-    <Navbar />
+    <Navbar lang={lang} />
     <slot />
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

@@ -1,43 +1,37 @@
+---
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
 <section id="tentang" class="about section" aria-labelledby="about-title">
   <div class="about__inner container">
     <header class="about__header">
-      <p>02 / Tentang</p>
-      <h2 id="about-title">Saya Dika.</h2>
+      <p>{t.about.eyebrow}</p>
+      <h2 id="about-title">{t.about.title}</h2>
     </header>
 
     <div class="about__content">
       <dl class="about__identity">
-        <div>
-          <dt>Nama</dt>
-          <dd>M Andika Fadhil Eka Putra</dd>
-        </div>
-        <div>
-          <dt>Peran</dt>
-          <dd>Full-Stack Developer</dd>
-        </div>
-        <div>
-          <dt>Basis</dt>
-          <dd>Indonesia</dd>
-        </div>
+        {
+          t.about.identity.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))
+        }
       </dl>
 
       <div class="about__copy">
-        <p>
-          Sehari-hari saya bekerja sebagai IT Support, sementara di luar
-          pekerjaan saya menikmati proses belajar dan membangun aplikasi web
-          dari ide-ide sederhana.
-        </p>
+        {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 
-        <p>
-          Berbekal latar belakang Teknik Informatika, saya mulai aktif membuat
-          aplikasi pada 2025 dan mendalaminya lebih serius sejak 2026 melalui
-          project mandiri, dokumentasi, serta AI sebagai partner belajar.
-        </p>
-
-        <p class="about__statement">
-          Bagi saya, coding bukan cuma soal teknologi, tetapi tentang membuat
-          sesuatu yang benar-benar berguna.
-        </p>
+        <p class="about__statement">{t.about.statement}</p>
       </div>
     </div>
   </div>

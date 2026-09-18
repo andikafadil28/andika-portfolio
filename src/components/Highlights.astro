@@ -1,33 +1,24 @@
 ---
-const highlights = [
-  {
-    value: "05",
-    label: "Project terkurasi",
-    description: "Aplikasi web yang dibangun dari kebutuhan dan proses nyata.",
-  },
-  {
-    value: "2023",
-    label: "Mulai sebagai IT Support",
-    description: "Menangani perangkat, jaringan, dan dukungan sistem rumah sakit.",
-  },
-  {
-    value: "2025",
-    label: "Mulai membangun aplikasi",
-    description: "Mengembangkan project web mandiri sambil terus memperdalam full-stack.",
-  },
-];
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section class="highlights section" aria-labelledby="highlights-title">
   <div class="container">
     <header class="highlights__header">
-      <p>01 / Highlights</p>
-      <h2 id="highlights-title">Proses yang terus bertumbuh.</h2>
+      <p>{t.highlights.eyebrow}</p>
+      <h2 id="highlights-title">{t.highlights.title}</h2>
     </header>
 
     <dl class="highlights__grid">
       {
-        highlights.map((item) => (
+        t.highlights.items.map((item) => (
           <div class="highlight">
             <dt>
               <strong>{item.value}</strong>

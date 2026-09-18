@@ -1,4 +1,13 @@
 ---
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+
 const contacts = [
   {
     label: "Email",
@@ -8,7 +17,7 @@ const contacts = [
   },
   {
     label: "LinkedIn",
-    value: "Mari terhubung",
+    value: t.contact.linkedInValue,
     href: "https://www.linkedin.com/in/andika-fadhil-eka-putra-a05b2a1ba/",
     external: true,
   },
@@ -24,14 +33,11 @@ const contacts = [
 <section id="kontak" class="contact section" aria-labelledby="contact-title">
   <div class="contact__inner container">
     <header class="contact__header">
-      <p>07 / Kontak</p>
+      <p>{t.contact.eyebrow}</p>
 
       <div>
-        <h2 id="contact-title">Punya ide atau ingin bertukar cerita?</h2>
-        <p>
-          Saya terbuka untuk berdiskusi tentang teknologi, project, dan proses
-          membangun solusi web. Mari terhubung melalui email atau LinkedIn.
-        </p>
+        <h2 id="contact-title">{t.contact.title}</h2>
+        <p>{t.contact.intro}</p>
       </div>
     </header>
 
@@ -48,7 +54,7 @@ const contacts = [
               <span class="contact__value">{contact.value}</span>
               <span class="contact__arrow" aria-hidden="true">↗</span>
               {contact.external && (
-                <span class="visually-hidden">, buka di tab baru</span>
+                <span class="visually-hidden">{t.contact.newTab}</span>
               )}
             </a>
           </li>

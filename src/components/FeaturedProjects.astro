@@ -1,6 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import { featuredProjects } from "../data/projects";
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section
@@ -10,14 +18,11 @@ import { featuredProjects } from "../data/projects";
 >
   <div class="container">
     <header class="featured-projects__header">
-      <p>04 / Featured Projects</p>
+      <p>{t.featuredProjects.eyebrow}</p>
 
       <div>
-        <h2 id="featured-projects-title">Project pilihan.</h2>
-        <p>
-          Dua project utama yang mewakili proses saya dalam membangun produk
-          digital dari kebutuhan, fitur, hingga pengalaman pengguna.
-        </p>
+        <h2 id="featured-projects-title">{t.featuredProjects.title}</h2>
+        <p>{t.featuredProjects.intro}</p>
       </div>
     </header>
 
@@ -26,18 +31,18 @@ import { featuredProjects } from "../data/projects";
         featuredProjects.map((project) => (
           <article class="featured-project">
             <header class="featured-project__header">
-              <p>{project.number} / Featured</p>
+              <p>{project.number} / {t.featuredProjects.featured}</p>
               <h3>{project.name}</h3>
             </header>
 
             <div class="featured-project__details">
               <p class="featured-project__description">
-                {project.description}
+                {project.description[lang]}
               </p>
 
               <ul
                 class="featured-project__technologies"
-                aria-label={`Teknologi ${project.name}`}
+                aria-label={`${t.featuredProjects.technologiesLabel} ${project.name}`}
               >
                 {project.technologies.map((technology) => (
                   <li>{technology}</li>
@@ -48,7 +53,7 @@ import { featuredProjects } from "../data/projects";
                 {"liveUrl" in project && (
                   <a href={project.liveUrl} target="_blank" rel="noreferrer">
                     Live Demo <span aria-hidden="true">↗</span>
-                    <span class="visually-hidden">, buka di tab baru</span>
+                    <span class="visually-hidden">{t.featuredProjects.newTab}</span>
                   </a>
                 )}
 
@@ -58,7 +63,7 @@ import { featuredProjects } from "../data/projects";
                   rel="noreferrer"
                 >
                   GitHub <span aria-hidden="true">↗</span>
-                  <span class="visually-hidden">, buka di tab baru</span>
+                  <span class="visually-hidden">{t.featuredProjects.newTab}</span>
                 </a>
               </div>
             </div>
@@ -75,7 +80,7 @@ import { featuredProjects } from "../data/projects";
                 <Image
                   class="project-frame__main"
                   src={project.images[0].src}
-                  alt={project.images[0].alt}
+                  alt={project.images[0].alt[lang]}
                   widths={[640, 960, 1280]}
                   sizes="(max-width: 48rem) 92vw, 72vw"
                   format="webp"
@@ -85,7 +90,7 @@ import { featuredProjects } from "../data/projects";
                 <div class="project-frame__supporting">
                   <Image
                     src={project.images[1].src}
-                    alt={project.images[1].alt}
+                    alt={project.images[1].alt[lang]}
                     widths={[320, 480, 640]}
                     sizes="(max-width: 48rem) 44vw, 24vw"
                     format="webp"
@@ -93,7 +98,7 @@ import { featuredProjects } from "../data/projects";
                   />
                   <Image
                     src={project.images[2].src}
-                    alt={project.images[2].alt}
+                    alt={project.images[2].alt[lang]}
                     widths={[320, 480, 640]}
                     sizes="(max-width: 48rem) 44vw, 24vw"
                     format="webp"

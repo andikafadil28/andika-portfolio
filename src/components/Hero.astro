@@ -1,6 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import heroImage from "../assets/images/profile/andika-hero.png";
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -9,31 +17,27 @@ import heroImage from "../assets/images/profile/andika-hero.png";
       <p class="hero__eyebrow">Full-Stack Developer / Indonesia</p>
 
       <h1 id="hero-title">
-        <span>Belajar,</span>
-        <span>membangun,</span>
-        <span class="hero__title-accent">berkembang.</span>
+        <span>{t.hero.title[0]}</span>
+        <span>{t.hero.title[1]}</span>
+        <span class="hero__title-accent">{t.hero.title[2]}</span>
       </h1>
 
-      <p class="hero__description">
-        Saya seorang Full-Stack Developer dari Indonesia yang belajar melalui
-        project nyata, dokumentasi, dan eksplorasi teknologi untuk membangun
-        solusi web yang berguna.
-      </p>
+      <p class="hero__description">{t.hero.description}</p>
 
       <div class="hero__actions">
         <a class="hero__button hero__button--primary" href="#project">
-          Lihat Project
+          {t.hero.projectsCta}
           <span aria-hidden="true">↘</span>
         </a>
 
         <a class="hero__button hero__button--secondary" href="#kontak">
-          Hubungi Saya
+          {t.hero.contactCta}
         </a>
       </div>
 
       <p class="hero__status">
         <span aria-hidden="true"></span>
-        Terbuka untuk kolaborasi dan project menarik
+        {t.hero.status}
       </p>
     </div>
 
@@ -53,7 +57,7 @@ import heroImage from "../assets/images/profile/andika-hero.png";
       <Image
         class="hero__image"
         src={heroImage}
-        alt="M Andika Fadhil Eka Putra"
+        alt={t.hero.imageAlt}
         widths={[400, 600, 800]}
         sizes="(max-width: 48rem) 90vw, 45vw"
         format="webp"

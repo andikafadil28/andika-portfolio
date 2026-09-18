@@ -1,17 +1,25 @@
 ---
 const year = new Date().getFullYear();
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <footer class="footer">
   <div class="footer__inner container">
     <div class="footer__brand">
-      <a href="#top" aria-label="DIKA, kembali ke awal halaman">
+      <a href="#top" aria-label={t.footer.brandLabel}>
         DIKA<span aria-hidden="true">.</span>
       </a>
-      <p>Full-Stack Developer dari Indonesia.</p>
+      <p>{t.footer.tagline}</p>
     </div>
 
-    <nav class="footer__navigation" aria-label="Navigasi footer">
+    <nav class="footer__navigation" aria-label={t.footer.navigationLabel}>
       <a href="mailto:andikafadil28@gmail.com">Email</a>
       <a
         href="https://www.linkedin.com/in/andika-fadhil-eka-putra-a05b2a1ba/"
@@ -19,7 +27,7 @@ const year = new Date().getFullYear();
         rel="noreferrer"
       >
         LinkedIn
-        <span class="visually-hidden">, buka di tab baru</span>
+        <span class="visually-hidden">{t.footer.newTab}</span>
       </a>
       <a
         href="https://github.com/andikafadil28"
@@ -27,13 +35,13 @@ const year = new Date().getFullYear();
         rel="noreferrer"
       >
         GitHub
-        <span class="visually-hidden">, buka di tab baru</span>
+        <span class="visually-hidden">{t.footer.newTab}</span>
       </a>
     </nav>
 
     <div class="footer__bottom">
       <p>© {year} M Andika Fadhil Eka Putra</p>
-      <a href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+      <a href="#top">{t.footer.backToTop} <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>

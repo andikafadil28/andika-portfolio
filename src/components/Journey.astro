@@ -1,34 +1,12 @@
 ---
-const journey = [
-  {
-    period: "2018—2022",
-    title: "Teknik Informatika",
-    place: "Universitas Amikom Yogyakarta",
-    description:
-      "Membangun fondasi pendidikan di bidang teknologi informasi dan pengembangan perangkat lunak.",
-  },
-  {
-    period: "2023—Sekarang",
-    title: "IT Support",
-    place: "RSU Sakina Idaman Yogyakarta",
-    description:
-      "Menangani troubleshooting hardware dan software, jaringan, dukungan sistem rumah sakit, maintenance, serta inventaris IT.",
-  },
-  {
-    period: "2025",
-    title: "Mulai membangun",
-    place: "Project web mandiri",
-    description:
-      "Mulai aktif mengubah ide dan kebutuhan sederhana menjadi aplikasi web yang dapat digunakan.",
-  },
-  {
-    period: "2026",
-    title: "Fokus full-stack",
-    place: "Project dan pembelajaran mandiri",
-    description:
-      "Memperdalam full-stack web development melalui project nyata, dokumentasi, dan AI-assisted learning.",
-  },
-];
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section
@@ -38,20 +16,17 @@ const journey = [
 >
   <div class="container">
     <header class="journey__header">
-      <p>06 / Perjalanan</p>
+      <p>{t.journey.eyebrow}</p>
 
       <div>
-        <h2 id="journey-title">Belajar lewat proses.</h2>
-        <p>
-          Setiap tahap memberi konteks baru tentang teknologi, kebutuhan
-          pengguna, dan cara membangun solusi yang lebih berguna.
-        </p>
+        <h2 id="journey-title">{t.journey.title}</h2>
+        <p>{t.journey.intro}</p>
       </div>
     </header>
 
     <ol class="journey__timeline">
       {
-        journey.map((item, index) => (
+          t.journey.items.map((item, index) => (
           <li>
             <div class="journey__marker">
               <span>{String(index + 1).padStart(2, "0")}</span>

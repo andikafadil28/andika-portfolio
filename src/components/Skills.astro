@@ -1,33 +1,28 @@
 ---
-const skills = [
-  { name: "HTML", focus: "Struktur semantik" },
-  { name: "Bootstrap", focus: "Responsive interface" },
-  { name: "PHP", focus: "Backend development" },
-  { name: "Laravel", focus: "Web application framework" },
-  { name: "MySQL / MariaDB", focus: "Relational database" },
-  { name: "Git", focus: "Version control" },
-  { name: "GitHub", focus: "Repository collaboration" },
-  { name: "Cloudflare", focus: "Pages, DNS, dan web platform" },
-];
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section id="skill" class="skills section" aria-labelledby="skills-title">
   <div class="container">
     <header class="skills__header">
-      <p>03 / Skill</p>
+      <p>{t.skills.eyebrow}</p>
 
       <div>
-        <h2 id="skills-title">Teknologi yang saya gunakan.</h2>
-        <p class="skills__intro">
-          Fondasi dan tools yang saya gunakan untuk membangun, mengelola, dan
-          mempublikasikan aplikasi web.
-        </p>
+        <h2 id="skills-title">{t.skills.title}</h2>
+        <p class="skills__intro">{t.skills.intro}</p>
       </div>
     </header>
 
     <ol class="skills__list">
       {
-        skills.map((skill, index) => (
+          t.skills.items.map((skill, index) => (
           <li>
             <span class="skills__number">
               {String(index + 1).padStart(2, "0")}

@@ -1,27 +1,27 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro";
+import { getTranslations, type Language } from "../i18n/translations";
 
-const navigation = [
-  { label: "Tentang", href: "#tentang" },
-  { label: "Skill", href: "#skill" },
-  { label: "Project", href: "#project" },
-  { label: "Perjalanan", href: "#perjalanan" },
-  { label: "Kontak", href: "#kontak" },
-];
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
-<a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+<a class="skip-link" href="#main-content">{t.navigation.skip}</a>
 
 <header class="site-header" data-site-header>
-  <nav class="navbar container" aria-label="Navigasi utama">
-    <a class="navbar__brand" href="#top" aria-label="DIKA, kembali ke awal halaman">
+  <nav class="navbar container" aria-label={t.navigation.label}>
+    <a class="navbar__brand" href="#top" aria-label={t.navigation.brandLabel}>
       DIKA<span aria-hidden="true">.</span>
     </a>
 
     <div class="navbar__menu" id="primary-navigation" data-navigation>
       <ul class="navbar__links">
         {
-          navigation.map((item) => (
+          t.navigation.items.map((item) => (
             <li>
               <a href={item.href}>{item.label}</a>
             </li>
@@ -31,15 +31,41 @@ const navigation = [
     </div>
 
     <div class="navbar__controls">
-      <ThemeToggle />
+      <nav class="language-switcher" aria-label={t.navigation.languageLabel}>
+        <a
+          href="/"
+          lang="id"
+          hreflang="id"
+          aria-label="Bahasa Indonesia"
+          aria-current={lang === "id" ? "page" : undefined}
+          data-language-link="id"
+        >
+          ID
+        </a>
+        <span aria-hidden="true">/</span>
+        <a
+          href="/en/"
+          lang="en"
+          hreflang="en"
+          aria-label="English"
+          aria-current={lang === "en" ? "page" : undefined}
+          data-language-link="en"
+        >
+          EN
+        </a>
+      </nav>
+
+      <ThemeToggle lang={lang} />
 
       <button
         class="navbar__toggle"
         type="button"
-        aria-label="Buka menu navigasi"
+        aria-label={t.navigation.openMenu}
         aria-controls="primary-navigation"
         aria-expanded="false"
         data-navigation-toggle
+        data-label-open={t.navigation.openMenu}
+        data-label-close={t.navigation.closeMenu}
       >
         <span></span>
         <span></span>
@@ -60,10 +86,7 @@ const navigation = [
 
     menu.toggleAttribute("data-open", isOpen);
     toggle.setAttribute("aria-expanded", String(isOpen));
-    toggle.setAttribute(
-      "aria-label",
-      isOpen ? "Tutup menu navigasi" : "Buka menu navigasi",
-    );
+    toggle.setAttribute("aria-label", isOpen ? toggle.dataset.labelClose ?? "" : toggle.dataset.labelOpen ?? "");
   };
 
   toggle?.addEventListener("click", () => {
@@ -102,6 +125,20 @@ const navigation = [
 
   window.matchMedia("(min-width: 52.0625rem)").addEventListener("change", (event) => {
     if (event.matches) setMenuState(false);
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>("[data-language-link]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const language = link.dataset.languageLink;
+
+      if (language !== "id" && language !== "en") return;
+
+      try {
+        localStorage.setItem("dika-language", language);
+      } catch {
+        // Navigasi tetap berjalan ketika storage tidak tersedia.
+      }
+    });
   });
 </script>
 
@@ -205,6 +242,31 @@ const navigation = [
     gap: 0.65rem;
   }
 
+  .language-switcher {
+    display: flex;
+    min-height: 2.75rem;
+    padding-inline: 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .language-switcher a {
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .language-switcher a:hover,
+  .language-switcher a[aria-current="page"] {
+    color: var(--color-accent);
+  }
+
   .navbar__toggle {
     display: none;
     width: 2.75rem;
@@ -245,6 +307,13 @@ const navigation = [
 
     .navbar__toggle {
       display: grid;
+    }
+
+    .navbar__controls {
+      position: absolute;
+      inset-inline-end: 0;
+      grid-column: 2;
+      grid-row: 1;
     }
 
     .navbar__menu {

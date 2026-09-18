@@ -1,6 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import { additionalProjects } from "../data/projects";
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section
@@ -9,8 +17,8 @@ import { additionalProjects } from "../data/projects";
 >
   <div class="container">
     <header class="additional-projects__header">
-      <p>05 / Project Lainnya</p>
-      <h2 id="additional-projects-title">Eksplorasi berikutnya.</h2>
+      <p>{t.additionalProjects.eyebrow}</p>
+      <h2 id="additional-projects-title">{t.additionalProjects.title}</h2>
     </header>
 
     <div class="additional-projects__grid">
@@ -23,7 +31,7 @@ import { additionalProjects } from "../data/projects";
                 href={project.repositoryUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Buka repository ${project.name} di tab baru`}
+                aria-label={`${t.additionalProjects.repositoryLabel} ${project.name} ${t.additionalProjects.newTab}`}
               >
                 GitHub <span aria-hidden="true">↗</span>
               </a>
@@ -32,7 +40,7 @@ import { additionalProjects } from "../data/projects";
             <figure class="project-card__image">
               <Image
                 src={project.image.src}
-                alt={project.image.alt}
+                alt={project.image.alt[lang]}
                 widths={[480, 720, 960]}
                 sizes="(max-width: 48rem) 92vw, (max-width: 70rem) 44vw, 30vw"
                 format="webp"
@@ -42,9 +50,9 @@ import { additionalProjects } from "../data/projects";
 
             <div class="project-card__content">
               <h3>{project.name}</h3>
-              <p>{project.description}</p>
+              <p>{project.description[lang]}</p>
 
-              <ul aria-label={`Teknologi ${project.name}`}>
+              <ul aria-label={`${t.additionalProjects.technologiesLabel} ${project.name}`}>
                 {project.technologies.map((technology) => (
                   <li>{technology}</li>
                 ))}

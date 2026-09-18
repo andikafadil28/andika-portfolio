@@ -1,8 +1,21 @@
+---
+import { getTranslations, type Language } from "../i18n/translations";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
 <button
   class="theme-toggle"
   type="button"
-  aria-label="Aktifkan tema gelap"
+  aria-label={t.theme.activateDark}
   data-theme-toggle
+  data-label-dark={t.theme.activateDark}
+  data-label-light={t.theme.activateLight}
 >
   <svg
     class="theme-toggle__icon theme-toggle__icon--moon"
@@ -30,10 +43,7 @@
 
     const isDark = document.documentElement.dataset.theme === "dark";
 
-    toggle.setAttribute(
-      "aria-label",
-      isDark ? "Aktifkan tema terang" : "Aktifkan tema gelap",
-    );
+    toggle.setAttribute("aria-label", isDark ? toggle.dataset.labelLight ?? "" : toggle.dataset.labelDark ?? "");
   };
 
   const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
