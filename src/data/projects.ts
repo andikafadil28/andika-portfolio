@@ -23,6 +23,7 @@ export const featuredProjects = [
     images: [
       {
         src: rangkuminDashboard,
+        caption: { id: "Dashboard Rangkumin", en: "Rangkumin dashboard" },
         alt: {
           id: "Dashboard ringkasan keuangan Rangkumin",
           en: "Rangkumin financial summary dashboard",
@@ -30,6 +31,7 @@ export const featuredProjects = [
       },
       {
         src: rangkuminTransactions,
+        caption: { id: "Pencatatan transaksi", en: "Transaction tracking" },
         alt: {
           id: "Halaman transaksi Rangkumin",
           en: "Rangkumin transactions page",
@@ -37,6 +39,7 @@ export const featuredProjects = [
       },
       {
         src: rangkuminSavings,
+        caption: { id: "Tabungan bersama", en: "Shared savings" },
         alt: {
           id: "Halaman tabungan Rangkumin",
           en: "Rangkumin savings page",
@@ -57,6 +60,7 @@ export const featuredProjects = [
     images: [
       {
         src: rangkitaQuizDashboard,
+        caption: { id: "Latihan soal Rangkita", en: "Rangkita practice tests" },
         alt: {
           id: "Dashboard latihan soal Rangkita",
           en: "Rangkita practice test dashboard",
@@ -64,6 +68,7 @@ export const featuredProjects = [
       },
       {
         src: rangkitaLanding,
+        caption: { id: "Halaman utama", en: "Home page" },
         alt: {
           id: "Landing page platform Rangkita",
           en: "Rangkita platform landing page",
@@ -71,6 +76,7 @@ export const featuredProjects = [
       },
       {
         src: rangkitaInvitations,
+        caption: { id: "Katalog undangan", en: "Invitation catalog" },
         alt: {
           id: "Katalog undangan online Rangkita",
           en: "Rangkita online invitation catalog",

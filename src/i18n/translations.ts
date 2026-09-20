@@ -61,32 +61,35 @@ export const translations = {
     about: {
       eyebrow: "02 / Tentang",
       title: "Saya Dika.",
-      identity: [
-        { label: "Nama", value: "M Andika Fadhil Eka Putra" },
-        { label: "Peran", value: "Full-Stack Developer" },
-        { label: "Basis", value: "Indonesia" },
-      ],
       paragraphs: [
-        "Sehari-hari saya bekerja sebagai IT Support, sementara di luar pekerjaan saya menikmati proses belajar dan membangun aplikasi web dari ide-ide sederhana.",
-        "Berbekal latar belakang Teknik Informatika, saya mulai aktif membuat aplikasi pada 2025 dan mendalaminya lebih serius sejak 2026 melalui project mandiri, dokumentasi, serta AI sebagai partner belajar.",
+        "Nama saya M Andika Fadhil Eka Putra, biasa dipanggil Dika. Sehari-hari saya bekerja sebagai IT Support. Di luar pekerjaan, saya belajar dan membangun aplikasi web dari ide serta kebutuhan sehari-hari.",
+        "Berlatar Teknik Informatika, saya mulai membangun aplikasi pada 2025 dan memperdalam full-stack sejak 2026 lewat project, dokumentasi, dan AI sebagai partner belajar. Saya ingin membuat sesuatu yang benar-benar berguna.",
       ],
-      statement:
-        "Bagi saya, coding bukan cuma soal teknologi, tetapi tentang membuat sesuatu yang benar-benar berguna.",
     },
     skills: {
       eyebrow: "03 / Skill",
       title: "Teknologi yang saya gunakan.",
       intro:
         "Fondasi dan tools yang saya gunakan untuk membangun, mengelola, dan mempublikasikan aplikasi web.",
-      items: [
-        { name: "HTML", focus: "Struktur semantik" },
-        { name: "Bootstrap", focus: "Antarmuka responsif" },
-        { name: "PHP", focus: "Pengembangan backend" },
-        { name: "Laravel", focus: "Framework aplikasi web" },
-        { name: "MySQL / MariaDB", focus: "Database relasional" },
-        { name: "Git", focus: "Version control" },
-        { name: "GitHub", focus: "Kolaborasi repository" },
-        { name: "Cloudflare", focus: "Pages, DNS, dan platform web" },
+      groups: [
+        {
+          title: "Antarmuka",
+          technologies: ["HTML", "Bootstrap"],
+          description:
+            "Di Rangkita, saya menggunakan Bootstrap untuk membangun tampilan berbagai layanan dalam satu aplikasi.",
+        },
+        {
+          title: "Aplikasi & data",
+          technologies: ["PHP", "Laravel", "MySQL / MariaDB"],
+          description:
+            "Dari KantinApp berbasis PHP native, saya belajar menata ulang autentikasi, pesanan, dan laporan ke Laravel lewat KantinLaravel.",
+        },
+        {
+          title: "Workflow & deployment",
+          technologies: ["Git", "GitHub", "Cloudflare"],
+          description:
+            "Saya menyimpan riwayat kode dengan Git dan GitHub. Portfolio ini dipublikasikan lewat Cloudflare Pages, sementara Rangkumin memakai Workers dan D1.",
+        },
       ],
     },
     featuredProjects: {
@@ -217,32 +220,35 @@ export const translations = {
     about: {
       eyebrow: "02 / About",
       title: "I'm Dika.",
-      identity: [
-        { label: "Name", value: "M Andika Fadhil Eka Putra" },
-        { label: "Role", value: "Full-Stack Developer" },
-        { label: "Based in", value: "Indonesia" },
-      ],
       paragraphs: [
-        "I work as an IT Support professional by day, while outside of work I enjoy learning and building web applications from simple ideas.",
-        "With a background in Computer Science, I started actively building applications in 2025 and began exploring full-stack development more seriously in 2026 through independent projects, documentation, and AI-assisted learning.",
+        "My name is M Andika Fadhil Eka Putra, but you can call me Dika. I work in IT Support. Outside of work, I learn and build web applications from everyday ideas and needs.",
+        "With a background in Computer Science, I started building applications in 2025 and exploring full-stack development more deeply in 2026 through projects, documentation, and AI-assisted learning. I want to build things that are genuinely useful.",
       ],
-      statement:
-        "To me, coding is not just about technology. It is about creating something genuinely useful.",
     },
     skills: {
       eyebrow: "03 / Skills",
       title: "Technologies I work with.",
       intro:
         "The foundations and tools I use to build, manage, and publish web applications.",
-      items: [
-        { name: "HTML", focus: "Semantic structure" },
-        { name: "Bootstrap", focus: "Responsive interfaces" },
-        { name: "PHP", focus: "Backend development" },
-        { name: "Laravel", focus: "Web application framework" },
-        { name: "MySQL / MariaDB", focus: "Relational databases" },
-        { name: "Git", focus: "Version control" },
-        { name: "GitHub", focus: "Repository collaboration" },
-        { name: "Cloudflare", focus: "Pages, DNS, and web platform" },
+      groups: [
+        {
+          title: "Interface",
+          technologies: ["HTML", "Bootstrap"],
+          description:
+            "In Rangkita, I use Bootstrap to build the interfaces for several services within one application.",
+        },
+        {
+          title: "Application & data",
+          technologies: ["PHP", "Laravel", "MySQL / MariaDB"],
+          description:
+            "Starting with KantinApp in native PHP, I have been learning to rebuild authentication, orders, and reports in Laravel through KantinLaravel.",
+        },
+        {
+          title: "Workflow & deployment",
+          technologies: ["Git", "GitHub", "Cloudflare"],
+          description:
+            "I track my code with Git and GitHub. This portfolio runs on Cloudflare Pages, while Rangkumin uses Workers and D1.",
+        },
       ],
     },
     featuredProjects: {

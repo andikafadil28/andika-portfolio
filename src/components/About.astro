@@ -16,54 +16,20 @@ const t = getTranslations(lang);
       <h2 id="about-title">{t.about.title}</h2>
     </header>
 
-    <div class="about__content">
-      <dl class="about__identity">
-        {
-          t.about.identity.map((item) => (
-            <div>
-              <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-
-      <div class="about__copy">
-        {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-
-        <p class="about__statement">{t.about.statement}</p>
-      </div>
+    <div class="about__copy">
+      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>
 </section>
 
 <style>
   .about {
-    position: relative;
-    overflow: clip;
+    padding-block: clamp(3rem, 5vw, 4rem);
     scroll-margin-top: 5rem;
   }
 
-  .about::after {
-    position: absolute;
-    z-index: -1;
-    inset-inline-end: -0.08em;
-    inset-block-end: -0.32em;
-    color: var(--color-surface);
-    content: "D";
-    font-family: var(--font-display);
-    font-size: clamp(18rem, 42vw, 42rem);
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .about__inner {
-    position: relative;
-  }
-
   .about__header {
-    display: block;
-    margin-block-end: clamp(3.5rem, 7vw, 6rem);
+    margin-block-end: 1.5rem;
   }
 
   .about__header > p {
@@ -75,78 +41,19 @@ const t = getTranslations(lang);
   }
 
   .about__header h2 {
-    max-width: 10ch;
-    margin-block-start: 1rem;
-    font-size: clamp(2.75rem, 6vw, 5.5rem);
-  }
-
-  .about__content {
-    display: grid;
-    grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1.45fr);
-    gap: clamp(3rem, 8vw, 8rem);
-  }
-
-  .about__identity {
-    margin: 0;
-    align-self: start;
-    border-block-start: 1px solid var(--color-border);
-  }
-
-  .about__identity div {
-    padding-block: 1rem;
-    border-block-end: 1px solid var(--color-border);
-  }
-
-  .about__identity dt {
-    margin-block-end: 0.3rem;
-    color: var(--color-text-muted);
-    font-size: 0.72rem;
-    font-weight: 750;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .about__identity dd {
-    font-size: 0.95rem;
-    font-weight: 650;
+    margin-block-start: 0.75rem;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    line-height: 1.1;
   }
 
   .about__copy {
-    max-width: 47rem;
-  }
-
-  .about__copy > p {
+    max-width: 65ch;
     color: var(--color-text-muted);
-    font-size: clamp(1.15rem, 2vw, 1.55rem);
-    line-height: 1.55;
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.7;
   }
 
   .about__copy > p + p {
-    margin-block-start: 1.5rem;
-  }
-
-  .about__copy .about__statement {
-    margin-block-start: clamp(2.5rem, 5vw, 4rem);
-    padding-inline-start: clamp(1.25rem, 3vw, 2.5rem);
-    border-inline-start: 0.35rem solid var(--color-accent);
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-size: clamp(1.65rem, 3vw, 2.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
-  }
-
-  @media (max-width: 48rem) {
-    .about__content {
-      grid-template-columns: 1fr;
-    }
-
-    .about__content {
-      gap: 3rem;
-    }
-
-    .about__identity {
-      max-width: 28rem;
-    }
+    margin-block-start: 1rem;
   }
 </style>
