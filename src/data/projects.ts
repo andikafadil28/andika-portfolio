@@ -7,6 +7,7 @@ import rangkuminTransactions from "../assets/images/projects/rangkumin/transacti
 import carWashDashboard from "../assets/images/projects/car-wash-php/dashboard.png";
 import kantinAppDashboard from "../assets/images/projects/kantin-app/dashboard.png";
 import kantinLaravelDashboard from "../assets/images/projects/kantin-laravel/dashboard.png";
+import laundryKitaHome from "../assets/images/projects/laundry-kita/customer-home.jpg";
 
 export const featuredProjects = [
   {
@@ -88,6 +89,23 @@ export const featuredProjects = [
 export const additionalProjects = [
   {
     number: "03",
+    slug: "laundry-kita",
+    name: "Laundry Kita",
+    description: {
+      id: "Aplikasi Android untuk mengelola layanan laundry dari sisi pelanggan dan operasional. Pelanggan dapat melihat katalog, membuat booking, serta memantau progres pesanan, sementara kasir dapat mengelola pesanan, transaksi, layanan, dan laporan pendapatan.",
+      en: "An Android application for managing laundry services across customer and operations workflows. Customers can browse the catalog, create bookings, and track orders, while cashiers can manage orders, transactions, services, and revenue reports.",
+    },
+    technologies: ["Flutter", "Dart", "Firebase", "Cloud Firestore"],
+    image: {
+      src: laundryKitaHome,
+      alt: {
+        id: "Beranda pelanggan aplikasi Laundry Kita dengan katalog layanan laundry",
+        en: "Laundry Kita customer home screen with a laundry service catalog",
+      },
+    },
+  },
+  {
+    number: "04",
     slug: "kantin-app",
     name: "KantinApp",
     description: {
@@ -105,7 +123,7 @@ export const additionalProjects = [
     },
   },
   {
-    number: "04",
+    number: "05",
     slug: "kantin-laravel",
     name: "KantinLaravel",
     description: {
@@ -123,7 +141,7 @@ export const additionalProjects = [
     },
   },
   {
-    number: "05",
+    number: "06",
     slug: "car-wash-php",
     name: "CarWashPHP",
     description: {
