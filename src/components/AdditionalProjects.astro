@@ -28,6 +28,7 @@ const projects = dbAdditional.length
     })
   : additionalProjects.map((project) => ({
       ...project,
+      repositoryUrl: "repositoryUrl" in project ? project.repositoryUrl : null,
       description: project.description[lang],
       image: { src: project.image.src.src, alt: project.image.alt[lang] },
     }));

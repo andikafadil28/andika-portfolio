@@ -30,6 +30,7 @@ const projects = dbFeatured.length
     })
   : featuredProjects.map((project) => ({
       ...project,
+      liveUrl: "liveUrl" in project ? project.liveUrl : null,
       description: project.description[lang],
       images: project.images.map((image) => ({ src: image.src.src, alt: image.alt[lang], caption: image.caption[lang] })),
     }));

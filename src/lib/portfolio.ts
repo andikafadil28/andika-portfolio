@@ -1,5 +1,5 @@
-import type { Language } from "../i18n/translations";
 import type { D1Database } from "@cloudflare/workers-types";
+import type { Language } from "../i18n/translations";
 
 export type DynamicSkill = { id: number; name: string; category: string; sort_order: number };
 export type DynamicJourney = {
