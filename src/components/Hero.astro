@@ -22,6 +22,7 @@ const heroTitleParts = data?.settings?.hero_title
   : t.hero.title;
 const heroDescription = data?.settings?.hero_description || t.hero.description;
 const heroStatus = data?.settings?.hero_status || t.hero.status;
+const heroImageSrc = typeof heroImage === "string" ? heroImage : heroImage.src;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -57,13 +58,12 @@ const heroStatus = data?.settings?.hero_status || t.hero.status;
     <div class="hero__visual">
       <div class="hero__shape" aria-hidden="true"></div>
 
-      <Image
+      <img
         class="hero__image"
-        src={heroImage}
+        src={heroImageSrc}
         alt={t.hero.imageAlt}
-        widths={[400, 600, 800]}
-        sizes="(max-width: 48rem) 90vw, 45vw"
-        format="webp"
+        width="800"
+        height="960"
         loading="eager"
         fetchpriority="high"
       />

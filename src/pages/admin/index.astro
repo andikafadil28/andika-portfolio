@@ -1,300 +1,75 @@
 ---
-import BaseLayout from "../../layouts/BaseLayout.astro";
+
 ---
 
-<BaseLayout lang="id">
-  <main class="container" style="padding: 3rem 1rem; max-width: 960px; margin: 0 auto;">
-    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-      <div>
-        <h1 style="margin: 0;">Admin Portfolio</h1>
-        <p style="margin: 0.25rem 0 0; opacity: 0.75;">Kelola konten, skills, journey, dan projects (D1 + R2).</p>
-      </div>
-      <a href="/" style="text-decoration: none; padding: 0.5rem 1rem; border: 1px solid currentColor; border-radius: 6px;">Lihat Site</a>
-    </header>
-
-    <nav style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
-      <button type="button" class="tab-btn active" data-tab="settings">Profile & Copy</button>
-      <button type="button" class="tab-btn" data-tab="skills">Skills</button>
-      <button type="button" class="tab-btn" data-tab="journeys">Journey</button>
-      <button type="button" class="tab-btn" data-tab="projects">Projects</button>
-    </nav>
-
-    <div id="status-msg" style="margin-bottom: 1rem; font-weight: 600;"></div>
-
-    <section id="tab-settings" class="tab-panel">
-      <h2>Profile & Copy</h2>
-      <form id="settings-form" style="display: grid; gap: 1rem;"></form>
-    </section>
-
-    <section id="tab-skills" class="tab-panel" hidden>
-      <h2>Skills</h2>
-      <form id="skill-form" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
-        <input name="name" placeholder="Nama skill (cth: Astro)" required />
-        <input name="category" placeholder="Kategori (cth: Antarmuka)" required />
-        <input name="sort_order" type="number" value="0" style="width: 80px;" />
-        <button type="submit">Tambah Skill</button>
-      </form>
-      <ul id="skills-list" style="display: grid; gap: 0.5rem; padding: 0; list-style: none;"></ul>
-    </section>
-
-    <section id="tab-journeys" class="tab-panel" hidden>
-      <h2>Journey</h2>
-      <form id="journey-form" style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <input name="period" placeholder="Periode (2025—Sekarang)" required />
-          <input name="organization" placeholder="Tempat / Organisasi" required />
-          <input name="sort_order" type="number" value="0" style="width: 80px;" />
-        </div>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <input name="title_id" placeholder="Judul (ID)" required style="flex: 1;" />
-          <input name="title_en" placeholder="Title (EN)" style="flex: 1;" />
-        </div>
-        <textarea name="description_id" placeholder="Deskripsi (ID)" rows="2"></textarea>
-        <textarea name="description_en" placeholder="Description (EN)" rows="2"></textarea>
-        <button type="submit" style="justify-self: start;">Tambah Journey</button>
-      </form>
-      <ul id="journeys-list" style="display: grid; gap: 0.5rem; padding: 0; list-style: none;"></ul>
-    </section>
-
-    <section id="tab-projects" class="tab-panel" hidden>
-      <h2>Projects</h2>
-      <form id="project-form" style="display: grid; gap: 0.5rem; margin-bottom: 1.5rem;">
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <input name="slug" placeholder="slug-project" required />
-          <input name="title" placeholder="Nama Project" required />
-          <input name="tech_stack" placeholder="Tech stack (pisah koma)" />
-          <input name="sort_order" type="number" value="0" style="width: 80px;" />
-        </div>
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <input name="live_url" placeholder="Live URL (opsional)" style="flex: 1;" />
-          <input name="repo_url" placeholder="Repo URL (opsional)" style="flex: 1;" />
-          <label style="display: flex; align-items: center; gap: 0.25rem;">
-            <input name="is_featured" type="checkbox" /> Featured
-          </label>
-        </div>
-        <textarea name="description_id" placeholder="Deskripsi (ID)" rows="2"></textarea>
-        <textarea name="description_en" placeholder="Description (EN)" rows="2"></textarea>
-        <div>
-          <label>Upload Gambar (PNG/JPG/WebP, maks 2MB): </label>
-          <input id="project-image-input" type="file" accept="image/png,image/jpeg,image/webp" />
-          <input name="r2_key" type="hidden" />
-          <span id="upload-status"></span>
-        </div>
-        <button type="submit" style="justify-self: start;">Simpan Project</button>
-      </form>
-      <ul id="projects-list" style="display: grid; gap: 0.75rem; padding: 0; list-style: none;"></ul>
-    </section>
-  </main>
-
-  <style>
-    .tab-btn {
-      padding: 0.5rem 1rem;
-      border: 1px solid currentColor;
-      background: transparent;
-      color: inherit;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: #2563eb;
-      border-color: #2563eb;
-      color: #fff;
-    }
-    input, textarea, button {
-      padding: 0.5rem;
-      border-radius: 6px;
-      border: 1px solid #64748b;
-      font: inherit;
-    }
-    button[type="submit"] {
-      background: #2563eb;
-      color: #fff;
-      border-color: #2563eb;
-      cursor: pointer;
-    }
-    .row-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.75rem;
-      border: 1px solid #64748b44;
-      border-radius: 8px;
-      gap: 1rem;
-    }
-  </style>
-
-  <script>
-    const statusEl = document.getElementById("status-msg")!;
-    const setStatus = (msg: string) => {
-      statusEl.textContent = msg;
-      setTimeout(() => { statusEl.textContent = ""; }, 3000);
-    };
-
-    document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll<HTMLElement>(".tab-panel").forEach((p) => (p.hidden = true));
-        btn.classList.add("active");
-        document.getElementById(`tab-${btn.dataset.tab}`)!.hidden = false;
-      });
-    });
-
-    async function loadSettings() {
-      const items = await (await fetch("/api/admin/settings")).json();
-      const form = document.getElementById("settings-form") as HTMLFormElement;
-      form.innerHTML = items
-        .map(
-          (item: { key: string; value_id: string; value_en: string }) => `
-          <div style="display: grid; gap: 0.25rem; border-bottom: 1px solid #64748b33; padding-bottom: 0.75rem;">
-            <strong>${item.key}</strong>
-            <textarea data-key="${item.key}" data-lang="id" rows="2">${item.value_id}</textarea>
-            <textarea data-key="${item.key}" data-lang="en" rows="2">${item.value_en}</textarea>
-          </div>`,
-        )
-        .join("") + `<button type="submit" style="justify-self: start;">Simpan Settings</button>`;
-
-      form.onsubmit = async (e) => {
-        e.preventDefault();
-        const payload = items.map((item: { key: string }) => ({
-          key: item.key,
-          value_id: (form.querySelector(`[data-key="${item.key}"][data-lang="id"]`) as HTMLTextAreaElement).value,
-          value_en: (form.querySelector(`[data-key="${item.key}"][data-lang="en"]`) as HTMLTextAreaElement).value,
-        }));
-        await fetch("/api/admin/settings", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ items: payload }),
-        });
-        setStatus("Settings tersimpan");
-      };
-    }
-
-    async function loadSkills() {
-      const items = await (await fetch("/api/admin/skills")).json();
-      const list = document.getElementById("skills-list")!;
-      list.innerHTML = items
-        .map(
-          (s: { id: number; name: string; category: string }) =>
-            `<li class="row-card"><span><strong>${s.name}</strong> (${s.category})</span><button data-del="${s.id}">Hapus</button></li>`,
-        )
-        .join("");
-      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
-        btn.onclick = async () => {
-          await fetch(`/api/admin/skills?id=${btn.dataset.del}`, { method: "DELETE" });
-          loadSkills();
-        };
-      });
-    }
-
-    (document.getElementById("skill-form") as HTMLFormElement).onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target as HTMLFormElement);
-      await fetch("/api/admin/skills", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(fd)),
-      });
-      (e.target as HTMLFormElement).reset();
-      loadSkills();
-      setStatus("Skill ditambahkan");
-    };
-
-    async function loadJourneys() {
-      const items = await (await fetch("/api/admin/journeys")).json();
-      const list = document.getElementById("journeys-list")!;
-      list.innerHTML = items
-        .map(
-          (j: { id: number; period: string; title_id: string; organization: string }) =>
-            `<li class="row-card"><span><strong>${j.period}</strong> — ${j.title_id} (${j.organization})</span><button data-del="${j.id}">Hapus</button></li>`,
-        )
-        .join("");
-      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
-        btn.onclick = async () => {
-          await fetch(`/api/admin/journeys?id=${btn.dataset.del}`, { method: "DELETE" });
-          loadJourneys();
-        };
-      });
-    }
-
-    (document.getElementById("journey-form") as HTMLFormElement).onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target as HTMLFormElement);
-      await fetch("/api/admin/journeys", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(fd)),
-      });
-      (e.target as HTMLFormElement).reset();
-      loadJourneys();
-      setStatus("Journey ditambahkan");
-    };
-
-    const imgInput = document.getElementById("project-image-input") as HTMLInputElement;
-    const uploadStatus = document.getElementById("upload-status")!;
-    imgInput.onchange = async () => {
-      if (!imgInput.files?.[0]) return;
-      uploadStatus.textContent = "Uploading...";
-      const fd = new FormData();
-      fd.append("file", imgInput.files[0]);
-      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await res.json();
-      if (res.ok) {
-        (document.querySelector('#project-form [name="r2_key"]') as HTMLInputElement).value = data.key;
-        uploadStatus.textContent = `Uploaded: ${data.key}`;
-      } else {
-        uploadStatus.textContent = data.error || "Upload gagal";
-      }
-    };
-
-    async function loadProjects() {
-      const items = await (await fetch("/api/admin/projects")).json();
-      const list = document.getElementById("projects-list")!;
-      list.innerHTML = items
-        .map(
-          (p: { id: number; title: string; slug: string; is_featured: number }) =>
-            `<li class="row-card"><span><strong>${p.title}</strong> (/${p.slug}) ${p.is_featured ? "★ Featured" : ""}</span><button data-del="${p.id}">Hapus</button></li>`,
-        )
-        .join("");
-      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
-        btn.onclick = async () => {
-          await fetch(`/api/admin/projects?id=${btn.dataset.del}`, { method: "DELETE" });
-          loadProjects();
-        };
-      });
-    }
-
-    (document.getElementById("project-form") as HTMLFormElement).onsubmit = async (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.target as HTMLFormElement);
-      const r2Key = String(fd.get("r2_key") || "");
-      await fetch("/api/admin/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          slug: fd.get("slug"),
-          title: fd.get("title"),
-          tech_stack: String(fd.get("tech_stack") || "")
-            .split(",")
-            .map((s) => s.trim())
-            .filter(Boolean),
-          live_url: fd.get("live_url"),
-          repo_url: fd.get("repo_url"),
-          is_featured: fd.get("is_featured") === "on",
-          sort_order: Number(fd.get("sort_order") || 0),
-          description_id: fd.get("description_id"),
-          description_en: fd.get("description_en"),
-          images: r2Key ? [{ r2_key: r2Key, is_primary: true }] : [],
-        }),
-      });
-      (e.target as HTMLFormElement).reset();
-      uploadStatus.textContent = "";
-      loadProjects();
-      setStatus("Project disimpan");
-    };
-
-    loadSettings();
-    loadSkills();
-    loadJourneys();
-    loadProjects();
-  </script>
-</BaseLayout>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <title>Admin Portfolio | DIKA.</title>
+    <style>
+      :root{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#f4f1e9;background:#08111f;font-synthesis:none;text-rendering:optimizeLegibility}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input,textarea{font:inherit}.shell{display:grid;min-height:100vh;grid-template-columns:250px 1fr}.sidebar{position:sticky;top:0;display:flex;height:100vh;padding:28px 18px;flex-direction:column;border-right:1px solid #243147;background:#0b1627}.brand{padding:6px 14px 36px;font-size:1.3rem;font-weight:900;letter-spacing:-.06em}.brand span{color:#6382ff}.nav{display:grid;gap:7px}.tab-btn{display:flex;width:100%;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:#9da9bc;text-align:left;cursor:pointer}.tab-btn:hover,.tab-btn.active{background:#16243a;color:#fff}.tab-btn.active{box-shadow:inset 3px 0 #6382ff}.sidebar-bottom{margin-top:auto;color:#77849a;font-size:.82rem;line-height:1.7}.sidebar-bottom a{color:#b9c5d8}.main{min-width:0;padding:40px clamp(20px,5vw,72px)}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}.eyebrow{margin:0 0 8px;color:#7f95ff;font-size:.76rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{margin:0;font-size:clamp(1.8rem,3vw,2.5rem);letter-spacing:-.04em}.sub{margin:8px 0 0;color:#95a2b7}.site-link,.button{display:inline-flex;min-height:42px;padding:0 15px;align-items:center;justify-content:center;gap:8px;border:1px solid #30415c;border-radius:9px;background:#111f33;color:#eaf0ff;text-decoration:none;cursor:pointer}.button.primary{border-color:#6382ff;background:#6382ff;color:#fff;font-weight:700}.button.danger{border-color:#673d48;color:#ffb7bd}.button:hover,.site-link:hover{filter:brightness(1.13)}#status-msg{min-height:24px;color:#9dd9b0;font-size:.9rem}.tab-panel{max-width:1000px}.panel-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}.panel-heading h2{margin:0;font-size:1.35rem}.card{padding:22px;border:1px solid #26364e;border-radius:14px;background:#0d192a}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:grid;min-width:0;gap:7px}.field.full{grid-column:1/-1}.field label{color:#aebbd0;font-size:.84rem;font-weight:650}.control{width:100%;min-height:43px;padding:10px 12px;border:1px solid #30415a;border-radius:8px;outline:none;background:#091422;color:#f4f1e9}.control:focus{border-color:#7690ff;box-shadow:0 0 0 3px #6382ff30}textarea.control{min-height:100px;resize:vertical}.form-actions{display:flex;gap:9px;margin-top:18px}.stack{display:grid;gap:18px}.list{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}.row-card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 17px;border:1px solid #26364e;border-radius:11px;background:#0d192a}.row-card strong{display:block}.row-card small{display:block;margin-top:5px;color:#93a1b7}.row-actions{display:flex;gap:8px}.empty{padding:20px;color:#98a6bb;text-align:center}.image-preview{display:flex;align-items:center;gap:12px;margin-top:10px;color:#aab7ca;font-size:.84rem}.image-preview img{width:90px;height:60px;border-radius:7px;object-fit:cover;background:#17243a}.checkline{display:flex;align-items:center;gap:9px;color:#c4cee0}.mobile-brand{display:none}
+      @media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:sticky;z-index:3;top:0;height:auto;padding:10px 14px;border-right:0;border-bottom:1px solid #243147}.brand{display:none}.mobile-brand{display:block;padding:4px 6px 12px;font-weight:900}.nav{display:flex;overflow-x:auto;gap:6px}.tab-btn{width:auto;min-width:max-content;padding:9px 12px;font-size:.84rem}.sidebar-bottom{display:none}.main{padding:25px 16px}.topbar{align-items:flex-start}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:16px}.row-card{align-items:flex-start;flex-direction:column}.row-actions{width:100%}.row-actions button{flex:1}}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">DIKA<span>.</span> <small style="font-size:.68rem;color:#8d9bb1;letter-spacing:0">ADMIN</small></div>
+        <div class="mobile-brand">DIKA<span style="color:#6382ff">.</span> / ADMIN</div>
+        <nav class="nav" aria-label="Navigasi admin">
+          <button type="button" class="tab-btn active" data-tab="settings">Profile & Copy</button>
+          <button type="button" class="tab-btn" data-tab="skills">Skills</button>
+          <button type="button" class="tab-btn" data-tab="journeys">Journey</button>
+          <button type="button" class="tab-btn" data-tab="projects">Projects</button>
+        </nav>
+        <div class="sidebar-bottom">Portfolio CMS<br/><a href="/">← Lihat website</a></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><div><p class="eyebrow">Content management</p><h1>Kelola portfolio</h1><p class="sub">Perubahan tersimpan ke Cloudflare D1 dan R2.</p></div><a class="site-link" href="/">Lihat Site ↗</a></header>
+        <div id="status-msg" role="status" aria-live="polite"></div>
+        <section id="tab-settings" class="tab-panel">
+          <div class="panel-heading"><h2>Profile & Copy</h2></div>
+          <form id="settings-form" class="card form-grid"><p class="sub">Memuat copy…</p></form>
+        </section>
+        <section id="tab-skills" class="tab-panel" hidden>
+          <div class="panel-heading"><h2>Skills</h2></div>
+          <div class="stack"><form id="skill-form" class="card form-grid"><div class="field"><label>Nama skill</label><input class="control" name="name" placeholder="Contoh: Astro" required /></div><div class="field"><label>Kategori</label><input class="control" name="category" placeholder="Contoh: Framework" required /></div><div class="field"><label>Urutan</label><input class="control" name="sort_order" type="number" value="0" /></div><div class="field full form-actions"><button class="button primary" type="submit">Tambah skill</button></div></form><ul id="skills-list" class="list"></ul></div>
+        </section>
+        <section id="tab-journeys" class="tab-panel" hidden>
+          <div class="panel-heading"><h2>Journey</h2></div>
+          <div class="stack"><form id="journey-form" class="card form-grid"><div class="field"><label>Periode</label><input class="control" name="period" placeholder="2025—Sekarang" required /></div><div class="field"><label>Organisasi</label><input class="control" name="organization" required /></div><div class="field"><label>Judul (ID)</label><input class="control" name="title_id" required /></div><div class="field"><label>Judul (EN)</label><input class="control" name="title_en" /></div><div class="field"><label>Deskripsi (ID)</label><textarea class="control" name="description_id"></textarea></div><div class="field"><label>Description (EN)</label><textarea class="control" name="description_en"></textarea></div><div class="field"><label>Urutan</label><input class="control" name="sort_order" type="number" value="0" /></div><div class="field full form-actions"><button class="button primary" type="submit">Tambah journey</button></div></form><ul id="journeys-list" class="list"></ul></div>
+        </section>
+        <section id="tab-projects" class="tab-panel" hidden>
+          <div class="panel-heading"><h2>Projects</h2></div>
+          <div class="stack"><form id="project-form" class="card form-grid"><div class="field"><label>Slug</label><input class="control" name="slug" placeholder="nama-project" required /></div><div class="field"><label>Nama project</label><input class="control" name="title" required /></div><div class="field"><label>Tech stack (pisahkan koma)</label><input class="control" name="tech_stack" /></div><div class="field"><label>Urutan</label><input class="control" name="sort_order" type="number" value="0" /></div><div class="field"><label>Live URL</label><input class="control" name="live_url" type="url" /></div><div class="field"><label>Repository URL</label><input class="control" name="repo_url" type="url" /></div><label class="checkline field full"><input name="is_featured" type="checkbox" /> Tampilkan sebagai project unggulan</label><div class="field"><label>Deskripsi (ID)</label><textarea class="control" name="description_id"></textarea></div><div class="field"><label>Description (EN)</label><textarea class="control" name="description_en"></textarea></div><div class="field full"><label for="project-image-input">Gambar utama (PNG/JPG/WebP, maks 2 MB)</label><input class="control" id="project-image-input" type="file" accept="image/png,image/jpeg,image/webp" /><input name="r2_key" type="hidden" /><div id="upload-status" class="image-preview"></div></div><div class="field full form-actions"><button class="button primary" type="submit">Simpan project</button></div></form><ul id="projects-list" class="list"></ul></div>
+        </section>
+      </main>
+    </div>
+    <script is:inline>
+      const statusEl = document.getElementById("status-msg");
+      const setStatus = (msg) => { statusEl.textContent = msg; };
+      document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.hidden = p.id !== `tab-${btn.dataset.tab}`);
+      }));
+      const request = async (url, options) => { const res = await fetch(url, options); const data = await res.json(); if (!res.ok) throw new Error(data.error || `Request gagal (${res.status})`); return data; };
+      const jsonOptions = (method, body) => ({ method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      async function loadSettings() { try { const items = await request("/api/admin/settings"); const form = document.getElementById("settings-form"); form.innerHTML = items.map((item) => `<div class="field"><label>${item.key.replaceAll("_", " ")} (ID)</label><textarea class="control" data-key="${item.key}" data-lang="id" rows="3">${item.value_id}</textarea></div><div class="field"><label>${item.key.replaceAll("_", " ")} (EN)</label><textarea class="control" data-key="${item.key}" data-lang="en" rows="3">${item.value_en}</textarea></div>`).join("") + '<div class="field full form-actions"><button class="button primary" type="submit">Simpan perubahan</button></div>'; form.onsubmit = async (e) => { e.preventDefault(); try { await request("/api/admin/settings", jsonOptions("PUT", { items: items.map((item) => ({ key: item.key, value_id: form.querySelector(`[data-key="${item.key}"][data-lang="id"]`).value, value_en: form.querySelector(`[data-key="${item.key}"][data-lang="en"]`).value })) })); setStatus("Settings tersimpan."); } catch (err) { setStatus(err.message); } }; } catch (err) { setStatus(err.message); } }
+      const renderRows = (id, items, text, endpoint) => { const list = document.getElementById(id); list.innerHTML = items.length ? items.map((item) => `<li class="row-card"><div>${text(item)}</div><div class="row-actions"><button class="button danger" data-delete="${item.id}">Hapus</button></div></li>`).join("") : '<li class="empty">Belum ada data.</li>'; list.querySelectorAll("[data-delete]").forEach((button) => button.onclick = async () => { if (!confirm("Hapus item ini?")) return; try { await request(`${endpoint}?id=${button.dataset.delete}`, { method: "DELETE" }); await reload(); setStatus("Data dihapus."); } catch (err) { setStatus(err.message); } }); const reload = () => endpoint.includes("skills") ? loadSkills() : endpoint.includes("journeys") ? loadJourneys() : loadProjects(); };
+      async function loadSkills() { try { const items = await request("/api/admin/skills"); renderRows("skills-list", items, (s) => `<strong>${s.name}</strong><small>${s.category}</small>`, "/api/admin/skills"); } catch (err) { setStatus(err.message); } }
+      async function loadJourneys() { try { const items = await request("/api/admin/journeys"); renderRows("journeys-list", items, (j) => `<strong>${j.period} — ${j.title_id}</strong><small>${j.organization}</small>`, "/api/admin/journeys"); } catch (err) { setStatus(err.message); } }
+      async function loadProjects() { try { const items = await request("/api/admin/projects"); renderRows("projects-list", items, (p) => `<strong>${p.title}${p.is_featured ? " · Featured" : ""}</strong><small>/${p.slug}</small>`, "/api/admin/projects"); } catch (err) { setStatus(err.message); } }
+      const bindCreateForm = (id, endpoint, mapBody, reload) => { document.getElementById(id).onsubmit = async (e) => { e.preventDefault(); const form = e.currentTarget; const fd = new FormData(form); try { await request(endpoint, jsonOptions("POST", mapBody(fd))); form.reset(); await reload(); setStatus("Data berhasil disimpan."); } catch (err) { setStatus(err.message); } }; };
+      bindCreateForm("skill-form", "/api/admin/skills", (fd) => Object.fromEntries(fd), loadSkills);
+      bindCreateForm("journey-form", "/api/admin/journeys", (fd) => Object.fromEntries(fd), loadJourneys);
+      bindCreateForm("project-form", "/api/admin/projects", (fd) => ({ slug: fd.get("slug"), title: fd.get("title"), tech_stack: String(fd.get("tech_stack") || "").split(",").map((s) => s.trim()).filter(Boolean), live_url: fd.get("live_url"), repo_url: fd.get("repo_url"), is_featured: fd.get("is_featured") === "on", sort_order: Number(fd.get("sort_order") || 0), description_id: fd.get("description_id"), description_en: fd.get("description_en"), images: fd.get("r2_key") ? [{ r2_key: fd.get("r2_key"), is_primary: true }] : [] }), loadProjects);
+      const imgInput = document.getElementById("project-image-input");
+      imgInput.onchange = async () => { const file = imgInput.files?.[0]; if (!file) return; const preview = document.getElementById("upload-status"); preview.textContent = "Uploading…"; const fd = new FormData(); fd.append("file", file); try { const result = await request("/api/admin/upload", { method: "POST", body: fd }); document.querySelector('#project-form [name="r2_key"]').value = result.key; preview.innerHTML = `<img src="${result.url}" alt="Preview gambar" /><span>Upload selesai</span>`; } catch (err) { preview.textContent = err.message; } };
+      loadSettings(); loadSkills(); loadJourneys(); loadProjects();
+    </script>
+  </body>
+</html>

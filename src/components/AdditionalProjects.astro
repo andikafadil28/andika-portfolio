@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { additionalProjects } from "../data/projects";
 import { getTranslations, type Language } from "../i18n/translations";
 import type { PortfolioData } from "../lib/portfolio";
@@ -12,6 +11,26 @@ interface Props {
 const { lang, data } = Astro.props;
 const t = getTranslations(lang);
 const dbAdditional = data?.projects?.filter((p) => !p.is_featured) ?? [];
+const projects = dbAdditional.length
+  ? dbAdditional.map((project) => {
+      const fallback = additionalProjects.find((item) => item.slug === project.slug);
+      const image = project.images.find((item) => item.is_primary) ?? project.images[0];
+      return {
+        number: String(project.id).padStart(2, "0"),
+        name: project.title,
+        description: project.description,
+        technologies: project.tech_stack,
+        repositoryUrl: project.repo_url ?? (fallback && "repositoryUrl" in fallback ? fallback.repositoryUrl : null),
+        image: image
+          ? { src: `/api/media/${image.r2_key}`, alt: image.alt_text || project.title }
+          : fallback?.image ? { src: fallback.image.src.src, alt: fallback.image.alt[lang] } : null,
+      };
+    })
+  : additionalProjects.map((project) => ({
+      ...project,
+      description: project.description[lang],
+      image: { src: project.image.src.src, alt: project.image.alt[lang] },
+    }));
 ---
 
 <section
@@ -26,11 +45,11 @@ const dbAdditional = data?.projects?.filter((p) => !p.is_featured) ?? [];
 
     <div class="additional-projects__grid">
       {
-        additionalProjects.map((project) => (
+        projects.map((project) => (
           <article class="project-card">
             <div class="project-card__topline">
               <span>{project.number}</span>
-              {"repositoryUrl" in project ? (
+              {project.repositoryUrl ? (
                 <a
                   href={project.repositoryUrl}
                   target="_blank"
@@ -45,19 +64,18 @@ const dbAdditional = data?.projects?.filter((p) => !p.is_featured) ?? [];
             </div>
 
             <figure class="project-card__image">
-              <Image
-                src={project.image.src}
-                alt={project.image.alt[lang]}
-                widths={[480, 720, 960]}
-                sizes="(max-width: 48rem) 92vw, (max-width: 70rem) 44vw, 30vw"
-                format="webp"
+              <img
+                src={project.image?.src ?? ""}
+                alt={project.image?.alt ?? project.name}
+                width="960"
+                height="540"
                 loading="lazy"
               />
             </figure>
 
             <div class="project-card__content">
               <h3>{project.name}</h3>
-              <p>{project.description[lang]}</p>
+              <p>{project.description}</p>
 
               <ul role="list" aria-label={`${t.additionalProjects.technologiesLabel} ${project.name}`}>
                 {project.technologies.map((technology) => (

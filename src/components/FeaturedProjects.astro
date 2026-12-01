@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { featuredProjects } from "../data/projects";
 import { getTranslations, type Language } from "../i18n/translations";
 import type { PortfolioData } from "../lib/portfolio";
@@ -12,11 +11,28 @@ interface Props {
 const { lang, data } = Astro.props;
 const t = getTranslations(lang);
 const dbFeatured = data?.projects?.filter((p) => p.is_featured) ?? [];
-const imageBySlug = new Map(dbFeatured.map((project) => [project.slug, project.images.find((image) => image.is_primary)?.r2_key ?? project.images[0]?.r2_key]));
-const getImageSrc = (slug: string, fallback: string) => {
-  const key = imageBySlug.get(slug);
-  return key ? `/api/media/${key}` : fallback;
-};
+const projects = dbFeatured.length
+  ? dbFeatured.map((project) => {
+      const fallback = featuredProjects.find((item) => item.slug === project.slug);
+      const image = project.images.find((item) => item.is_primary) ?? project.images[0];
+      return {
+        slug: project.slug,
+        number: String(project.id).padStart(2, "0"),
+        name: project.title,
+        description: project.description,
+        technologies: project.tech_stack,
+        repositoryUrl: project.repo_url ?? fallback?.repositoryUrl ?? "#",
+        liveUrl: project.live_url,
+        images: image
+          ? [{ src: `/api/media/${image.r2_key}`, alt: image.alt_text || project.title, caption: project.title }]
+          : fallback?.images.map((item) => ({ src: item.src.src, alt: item.alt[lang], caption: item.caption[lang] })) ?? [],
+      };
+    })
+  : featuredProjects.map((project) => ({
+      ...project,
+      description: project.description[lang],
+      images: project.images.map((image) => ({ src: image.src.src, alt: image.alt[lang], caption: image.caption[lang] })),
+    }));
 ---
 
 <section
@@ -36,16 +52,16 @@ const getImageSrc = (slug: string, fallback: string) => {
 
     <div class="featured-projects__list">
       {
-        featuredProjects.map((project) => (
+        projects.map((project, index) => (
           <article class="featured-project">
             <div class="featured-project__details">
               <header class="featured-project__header">
-                <p>{project.number} / {t.featuredProjects.featured}</p>
+                <p>{String(index + 1).padStart(2, "0")} / {t.featuredProjects.featured}</p>
                 <h3>{project.name}</h3>
               </header>
 
               <p class="featured-project__description">
-                {project.description[lang]}
+                {project.description}
               </p>
 
               <ul
@@ -59,8 +75,8 @@ const getImageSrc = (slug: string, fallback: string) => {
               </ul>
 
               <div class="featured-project__links">
-                {"liveUrl" in project && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                {project.liveUrl && (
+                  <a href={project.liveUrl ?? undefined} target="_blank" rel="noreferrer">
                     Live Demo <span aria-hidden="true">↗</span>
                     <span class="visually-hidden">{t.featuredProjects.newTab}</span>
                   </a>
@@ -80,29 +96,27 @@ const getImageSrc = (slug: string, fallback: string) => {
             <div class="project-frame">
               <div class="project-frame__collage">
                 <figure class="project-frame__main">
-                  <Image
-                    src={getImageSrc(project.slug, project.images[0].src)}
-                    alt={project.images[0].alt[lang]}
-                    widths={[640, 960, 1280]}
-                    sizes="(max-width: 60rem) 92vw, (max-width: 84rem) 53vw, 690px"
-                    format="webp"
+                  <img
+                    src={project.images[0]?.src ?? ""}
+                    alt={project.images[0]?.alt ?? project.name}
+                    width="1280"
+                    height="720"
                     loading="lazy"
                   />
-                  <figcaption>{project.images[0].caption[lang]}</figcaption>
+                  <figcaption>{project.images[0]?.caption ?? project.name}</figcaption>
                 </figure>
 
                 <div class="project-frame__supporting">
                   {project.images.slice(1).map((image) => (
                     <figure>
-                      <Image
+                      <img
                         src={image.src}
-                        alt={image.alt[lang]}
-                        widths={[320, 480, 640]}
-                        sizes="(max-width: 60rem) 44vw, (max-width: 84rem) 26vw, 335px"
-                        format="webp"
+                        alt={image.alt}
+                        width="640"
+                        height="360"
                         loading="lazy"
                       />
-                      <figcaption>{image.caption[lang]}</figcaption>
+                      <figcaption>{image.caption}</figcaption>
                     </figure>
                   ))}
                 </div>
