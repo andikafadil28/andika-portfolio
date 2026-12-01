@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const GET: APIRoute = async ({ locals }) => {
-  const { results } = await locals.runtime.env.DB.prepare(
+  const { results } = await env.DB.prepare(
     "SELECT id, period, title_id, title_en, organization, description_id, description_en, sort_order FROM journeys ORDER BY sort_order ASC, id ASC",
   ).all();
   return Response.json(results);
@@ -25,7 +26,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     );
   }
 
-  const res = await locals.runtime.env.DB.prepare(
+  const res = await env.DB.prepare(
     "INSERT INTO journeys (period, title_id, title_en, organization, description_id, description_en, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?)",
   )
     .bind(
@@ -61,7 +62,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     );
   }
 
-  await locals.runtime.env.DB.prepare(
+  await env.DB.prepare(
     "UPDATE journeys SET period = ?, title_id = ?, title_en = ?, organization = ?, description_id = ?, description_en = ?, sort_order = ? WHERE id = ?",
   )
     .bind(
@@ -85,6 +86,6 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "ID wajib diisi" }, { status: 400 });
   }
 
-  await locals.runtime.env.DB.prepare("DELETE FROM journeys WHERE id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM journeys WHERE id = ?").bind(id).run();
   return Response.json({ ok: true });
 };

@@ -1,9 +1,10 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 type ImageInput = { r2_key: string; alt_text?: string; is_primary?: boolean; sort_order?: number };
 
 export const GET: APIRoute = async ({ locals }) => {
-  const db = locals.runtime.env.DB;
+  const db = env.DB;
   const { results: projects } = await db
     .prepare(
       "SELECT id, slug, title, description_id, description_en, tech_stack, live_url, repo_url, is_featured, sort_order FROM projects ORDER BY is_featured DESC, sort_order ASC, id ASC",
@@ -50,7 +51,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "Slug dan title wajib diisi" }, { status: 400 });
   }
 
-  const db = locals.runtime.env.DB;
+  const db = env.DB;
   const res = await db
     .prepare(
       "INSERT INTO projects (slug, title, description_id, description_en, tech_stack, live_url, repo_url, is_featured, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
@@ -102,7 +103,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "ID, slug, dan title wajib diisi" }, { status: 400 });
   }
 
-  const db = locals.runtime.env.DB;
+  const db = env.DB;
   await db
     .prepare(
       "UPDATE projects SET slug = ?, title = ?, description_id = ?, description_en = ?, tech_stack = ?, live_url = ?, repo_url = ?, is_featured = ?, sort_order = ? WHERE id = ?",
@@ -144,8 +145,8 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "ID wajib diisi" }, { status: 400 });
   }
 
-  const db = locals.runtime.env.DB;
-  const bucket = locals.runtime.env.BUCKET;
+  const db = env.DB;
+  const bucket = env.BUCKET;
 
   const { results: imgs } = await db
     .prepare("SELECT r2_key FROM project_images WHERE project_id = ?")

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const MAX_SIZE_BYTES = 2 * 1024 * 1024;
@@ -29,7 +30,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let totalBytes = 0;
   let cursor: string | undefined;
   do {
-    const listed = await locals.runtime.env.BUCKET.list({ cursor });
+    const listed = await env.BUCKET.list({ cursor });
     for (const obj of listed.objects) totalBytes += obj.size;
     cursor = listed.truncated ? listed.cursor : undefined;
   } while (cursor);
@@ -44,7 +45,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const ext = file.type.split("/")[1] === "jpeg" ? "jpg" : file.type.split("/")[1];
   const key = `projects/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
 
-  await locals.runtime.env.BUCKET.put(key, await file.arrayBuffer(), {
+  await env.BUCKET.put(key, await file.arrayBuffer(), {
     httpMetadata: { contentType: file.type },
   });
 

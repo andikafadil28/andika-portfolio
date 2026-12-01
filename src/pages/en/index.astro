@@ -9,8 +9,9 @@ import AdditionalProjects from "../../components/AdditionalProjects.astro";
 import Journey from "../../components/Journey.astro";
 import Contact from "../../components/Contact.astro";
 import { getPortfolioData } from "../../lib/portfolio";
+import { env } from "cloudflare:workers";
 
-const data = await getPortfolioData(Astro.locals.runtime?.env?.DB, "en");
+const data = await getPortfolioData(env.DB, "en");
 ---
 
 <BaseLayout lang="en">

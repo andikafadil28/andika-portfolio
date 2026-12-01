@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const GET: APIRoute = async ({ locals }) => {
-  const { results } = await locals.runtime.env.DB.prepare(
+  const { results } = await env.DB.prepare(
     "SELECT id, name, category, sort_order FROM skills ORDER BY sort_order ASC, id ASC",
   ).all();
   return Response.json(results);
@@ -17,7 +18,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "Nama skill wajib diisi" }, { status: 400 });
   }
 
-  const res = await locals.runtime.env.DB.prepare(
+  const res = await env.DB.prepare(
     "INSERT INTO skills (name, category, sort_order) VALUES (?, ?, ?)",
   )
     .bind(body.name.trim(), body.category?.trim() || "core", Number(body.sort_order ?? 0))
@@ -37,7 +38,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "ID dan nama skill wajib diisi" }, { status: 400 });
   }
 
-  await locals.runtime.env.DB.prepare(
+  await env.DB.prepare(
     "UPDATE skills SET name = ?, category = ?, sort_order = ? WHERE id = ?",
   )
     .bind(body.name.trim(), body.category?.trim() || "core", Number(body.sort_order ?? 0), body.id)
@@ -52,6 +53,6 @@ export const DELETE: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "ID wajib diisi" }, { status: 400 });
   }
 
-  await locals.runtime.env.DB.prepare("DELETE FROM skills WHERE id = ?").bind(id).run();
+  await env.DB.prepare("DELETE FROM skills WHERE id = ?").bind(id).run();
   return Response.json({ ok: true });
 };

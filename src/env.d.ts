@@ -1,14 +1,10 @@
 /// <reference types="astro/client" />
 
-type Env = {
-  DB: D1Database;
-  BUCKET: R2Bucket;
-};
+/// <reference types="@cloudflare/workers-types" />
 
-declare namespace App {
-  interface Locals {
-    runtime: {
-      env: Env;
-    };
+declare namespace Cloudflare {
+  interface Env {
+    DB: D1Database;
+    BUCKET: R2Bucket;
   }
 }

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const GET: APIRoute = async ({ params, locals }) => {
   const key = params.key;
@@ -6,7 +7,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
     return new Response("Not found", { status: 404 });
   }
 
-  const bucket = locals.runtime.env.BUCKET;
+  const bucket = env.BUCKET;
   const object = await bucket.get(key);
 
   if (!object) {

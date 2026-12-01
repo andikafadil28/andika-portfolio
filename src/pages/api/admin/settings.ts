@@ -1,7 +1,8 @@
 import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
 
 export const GET: APIRoute = async ({ locals }) => {
-  const { results } = await locals.runtime.env.DB.prepare(
+  const { results } = await env.DB.prepare(
     "SELECT key, value_id, value_en FROM site_settings ORDER BY key ASC",
   ).all();
 
@@ -17,7 +18,7 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     return Response.json({ error: "Data settings wajib diisi" }, { status: 400 });
   }
 
-  const db = locals.runtime.env.DB;
+  const db = env.DB;
   const stmts = body.items.map((item) =>
     db
       .prepare(

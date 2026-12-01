@@ -12,6 +12,11 @@ interface Props {
 const { lang, data } = Astro.props;
 const t = getTranslations(lang);
 const dbFeatured = data?.projects?.filter((p) => p.is_featured) ?? [];
+const imageBySlug = new Map(dbFeatured.map((project) => [project.slug, project.images.find((image) => image.is_primary)?.r2_key ?? project.images[0]?.r2_key]));
+const getImageSrc = (slug: string, fallback: string) => {
+  const key = imageBySlug.get(slug);
+  return key ? `/api/media/${key}` : fallback;
+};
 ---
 
 <section
@@ -76,7 +81,7 @@ const dbFeatured = data?.projects?.filter((p) => p.is_featured) ?? [];
               <div class="project-frame__collage">
                 <figure class="project-frame__main">
                   <Image
-                    src={project.images[0].src}
+                    src={getImageSrc(project.slug, project.images[0].src)}
                     alt={project.images[0].alt[lang]}
                     widths={[640, 960, 1280]}
                     sizes="(max-width: 60rem) 92vw, (max-width: 84rem) 53vw, 690px"

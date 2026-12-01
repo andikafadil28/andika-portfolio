@@ -1,4 +1,5 @@
 import type { Language } from "../i18n/translations";
+import type { D1Database } from "@cloudflare/workers-types";
 
 export type DynamicSkill = { id: number; name: string; category: string; sort_order: number };
 export type DynamicJourney = {
@@ -28,7 +29,7 @@ export type PortfolioData = {
 };
 
 export async function getPortfolioData(
-  db: App.Locals["runtime"]["env"]["DB"] | undefined,
+  db: D1Database | undefined,
   lang: Language,
 ): Promise<PortfolioData | null> {
   if (!db) return null;
