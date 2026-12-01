@@ -1,0 +1,37 @@
+-- Seed: site_settings
+INSERT OR IGNORE INTO site_settings (key, value_id, value_en) VALUES
+('hero_title', 'Belajar, membangun, berkembang.', 'Learn, build, grow.'),
+('hero_description', 'Saya seorang Full-Stack Developer dari Indonesia yang belajar melalui project nyata, dokumentasi, dan eksplorasi teknologi untuk membangun solusi web yang berguna.', 'I am a Full-Stack Developer from Indonesia who learns through real projects, documentation, and technology exploration to build useful web solutions.'),
+('hero_status', 'Terbuka untuk kolaborasi dan project menarik', 'Open to collaboration and interesting projects'),
+('about_title', 'Saya Dika.', 'I am Dika.'),
+('about_p1', 'Nama saya M Andika Fadhil Eka Putra, biasa dipanggil Dika. Sehari-hari saya bekerja sebagai IT Support. Di luar pekerjaan, saya belajar dan membangun aplikasi web dari ide serta kebutuhan sehari-hari.', 'My name is M Andika Fadhil Eka Putra, usually called Dika. Day to day I work as an IT Support specialist. Outside work, I learn and build web applications from everyday ideas and needs.'),
+('about_p2', 'Berlatar Teknik Informatika, saya mulai membangun aplikasi pada 2025 dan memperdalam full-stack sejak 2026 lewat project, dokumentasi, dan AI sebagai partner belajar. Saya ingin membuat sesuatu yang benar-benar berguna.', 'With an Informatics Engineering background, I started building applications in 2025 and have been deepening my full-stack skills since 2026 through projects, documentation, and AI as a learning partner.'),
+('contact_title', 'Punya ide atau ingin bertukar cerita?', 'Have an idea or want to share stories?'),
+('contact_intro', 'Saya terbuka untuk berdiskusi tentang teknologi, project, dan proses membangun solusi web. Mari terhubung melalui email atau LinkedIn.', 'I am open to discussing technology, projects, and the process of building web solutions. Let us connect via email or LinkedIn.');
+
+-- Seed: skills
+INSERT INTO skills (name, category, sort_order) VALUES
+('HTML', 'Antarmuka', 1),
+('Bootstrap', 'Antarmuka', 2),
+('PHP', 'Aplikasi & data', 3),
+('Laravel', 'Aplikasi & data', 4),
+('MySQL / MariaDB', 'Aplikasi & data', 5),
+('Git', 'Workflow & deployment', 6),
+('GitHub', 'Workflow & deployment', 7),
+('Cloudflare', 'Workflow & deployment', 8);
+
+-- Seed: journeys
+INSERT INTO journeys (period, title_id, title_en, organization, description_id, description_en, sort_order) VALUES
+('2018—2022', 'Teknik Informatika', 'Informatics Engineering', 'Universitas Amikom Yogyakarta', 'Membangun fondasi pendidikan di bidang teknologi informasi dan pengembangan perangkat lunak.', 'Built an educational foundation in information technology and software development.', 1),
+('2023—Sekarang', 'IT Support', 'IT Support', 'RSU Sakina Idaman Yogyakarta', 'Menangani troubleshooting hardware dan software, jaringan, dukungan sistem rumah sakit, maintenance, serta inventaris IT.', 'Handling hardware and software troubleshooting, networking, hospital system support, maintenance, and IT inventory.', 2),
+('2025', 'Mulai membangun', 'Started building', 'Project web mandiri', 'Mulai aktif mengubah ide dan kebutuhan sederhana menjadi aplikasi web yang dapat digunakan.', 'Actively started turning simple ideas and needs into usable web applications.', 3),
+('2026', 'Fokus full-stack', 'Full-stack focus', 'Project dan pembelajaran mandiri', 'Memperdalam full-stack web development melalui project nyata, dokumentasi, dan AI-assisted learning.', 'Deepening full-stack web development through real projects, documentation, and AI-assisted learning.', 4);
+
+-- Seed: projects
+INSERT OR IGNORE INTO projects (slug, title, description_id, description_en, tech_stack, live_url, repo_url, is_featured, sort_order) VALUES
+('rangkumin', 'Rangkumin', 'Rangkumin membantu pasangan mengelola keuangan bersama, mulai dari mencatat pemasukan dan pengeluaran, menabung, menyusun anggaran, hingga membuat pengingat. Aplikasi ini juga bisa dipasang seperti aplikasi mobile dan tetap membantu mencatat saat koneksi sedang terbatas.', 'Rangkumin helps couples manage their finances together, from tracking income and expenses to saving, budgeting, and creating reminders. It can also be installed like a mobile app and continue supporting record-keeping when connectivity is limited.', '["TypeScript","Cloudflare Workers","D1","PWA"]', 'https://demo.rangkumin.dikadevit.my.id', 'https://github.com/andikafadil28/rangkumin', 1, 1),
+('rangkita', 'Rangkita', 'Rangkita adalah platform digital terpadu untuk menjual produk digital, menyediakan latihan soal seperti CPNS, membagikan artikel informatif, dan menghadirkan undangan online. Seluruh layanan dirangkai dalam satu platform agar pengguna bisa belajar, menemukan produk, dan memakai layanan digital dengan lebih praktis.', 'Rangkita is an integrated digital platform for selling digital products, providing practice tests such as civil service exam preparation, publishing informative articles, and offering online invitations. These services are brought together so users can learn, discover products, and access digital services more conveniently.', '["Laravel","PHP","Blade","Bootstrap"]', NULL, 'https://github.com/andikafadil28/rangkita', 1, 2),
+('laundry-kita', 'Laundry Kita', 'Aplikasi Android untuk mengelola layanan laundry dari sisi pelanggan dan operasional. Pelanggan dapat melihat katalog, membuat booking, serta memantau progres pesanan, sementara kasir dapat mengelola pesanan, transaksi, layanan, dan laporan pendapatan.', 'An Android application for managing laundry services across customer and operations workflows. Customers can browse the catalog, create bookings, and track orders, while cashiers can manage orders, transactions, services, and revenue reports.', '["Flutter","Dart","Firebase","Cloud Firestore"]', NULL, NULL, 0, 3),
+('kantin-app', 'KantinApp', 'Aplikasi operasional kantin rumah sakit untuk mengelola menu, kios, pesanan, pembayaran, dan laporan keuangan. Dibangun dengan PHP native dan MySQL, lalu disiapkan dalam Docker agar deployment, backup, serta pemulihan datanya lebih terkontrol.', 'A hospital cafeteria operations application for managing menus, stalls, orders, payments, and financial reports. It was built with native PHP and MySQL, then containerized with Docker for more controlled deployment, backup, and data recovery.', '["PHP","MySQL","Docker"]', NULL, 'https://github.com/andikafadil28/KantinApp', 0, 4),
+('kantin-laravel', 'KantinLaravel', 'Pengembangan lanjutan KantinApp melalui migrasi bertahap dari PHP native ke Laravel. Fitur autentikasi, menu, kios, pesanan, pembayaran, dan laporan dibangun ulang menggunakan struktur Laravel tanpa langsung memutus alur aplikasi lama.', 'An evolution of KantinApp through a gradual migration from native PHP to Laravel. Authentication, menus, stalls, orders, payments, and reporting were rebuilt using Laravel''s structure without immediately disrupting the existing application workflow.', '["Laravel","PHP","Blade","MySQL"]', NULL, 'https://github.com/andikafadil28/KantinLaravel', 0, 5),
+('car-wash-php', 'CarWashPHP', 'Aplikasi operasional car wash untuk mencatat kendaraan, mengelola layanan dan transaksi, memantau status pengerjaan, serta melihat ringkasan pendapatan dan performa harian maupun mingguan.', 'A car wash operations application for recording vehicles, managing services and transactions, tracking work status, and viewing daily and weekly revenue and performance summaries.', '["PHP","MySQL"]', NULL, 'https://github.com/andikafadil28/CarWashPHP', 0, 6);

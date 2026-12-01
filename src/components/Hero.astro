@@ -2,13 +2,26 @@
 import { Image } from "astro:assets";
 import heroImage from "../assets/images/profile/andika-hero.png";
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
+const heroTitleParts = data?.settings?.hero_title
+  ? data.settings.hero_title.split(" ").length >= 3
+    ? [
+        data.settings.hero_title.split(" ")[0],
+        data.settings.hero_title.split(" ")[1],
+        data.settings.hero_title.split(" ").slice(2).join(" "),
+      ]
+    : [data.settings.hero_title, "", ""]
+  : t.hero.title;
+const heroDescription = data?.settings?.hero_description || t.hero.description;
+const heroStatus = data?.settings?.hero_status || t.hero.status;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -17,12 +30,12 @@ const t = getTranslations(lang);
       <p class="hero__eyebrow">Full-Stack Developer / Indonesia</p>
 
       <h1 id="hero-title">
-        <span>{t.hero.title[0]}</span>
-        <span>{t.hero.title[1]}</span>
-        <span class="hero__title-accent">{t.hero.title[2]}</span>
+        <span>{heroTitleParts[0]}</span>
+        <span>{heroTitleParts[1]}</span>
+        <span class="hero__title-accent">{heroTitleParts[2]}</span>
       </h1>
 
-      <p class="hero__description">{t.hero.description}</p>
+      <p class="hero__description">{heroDescription}</p>
 
       <div class="hero__actions">
         <a class="hero__button hero__button--primary" href="#project">
@@ -37,7 +50,7 @@ const t = getTranslations(lang);
 
       <p class="hero__status">
         <span aria-hidden="true"></span>
-        {t.hero.status}
+        {heroStatus}
       </p>
     </div>
 

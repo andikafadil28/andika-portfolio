@@ -2,13 +2,16 @@
 import { Image } from "astro:assets";
 import { featuredProjects } from "../data/projects";
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
+const dbFeatured = data?.projects?.filter((p) => p.is_featured) ?? [];
 ---
 
 <section

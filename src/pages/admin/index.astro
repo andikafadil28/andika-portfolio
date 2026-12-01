@@ -1,0 +1,300 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout lang="id">
+  <main class="container" style="padding: 3rem 1rem; max-width: 960px; margin: 0 auto;">
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <h1 style="margin: 0;">Admin Portfolio</h1>
+        <p style="margin: 0.25rem 0 0; opacity: 0.75;">Kelola konten, skills, journey, dan projects (D1 + R2).</p>
+      </div>
+      <a href="/" style="text-decoration: none; padding: 0.5rem 1rem; border: 1px solid currentColor; border-radius: 6px;">Lihat Site</a>
+    </header>
+
+    <nav style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+      <button type="button" class="tab-btn active" data-tab="settings">Profile & Copy</button>
+      <button type="button" class="tab-btn" data-tab="skills">Skills</button>
+      <button type="button" class="tab-btn" data-tab="journeys">Journey</button>
+      <button type="button" class="tab-btn" data-tab="projects">Projects</button>
+    </nav>
+
+    <div id="status-msg" style="margin-bottom: 1rem; font-weight: 600;"></div>
+
+    <section id="tab-settings" class="tab-panel">
+      <h2>Profile & Copy</h2>
+      <form id="settings-form" style="display: grid; gap: 1rem;"></form>
+    </section>
+
+    <section id="tab-skills" class="tab-panel" hidden>
+      <h2>Skills</h2>
+      <form id="skill-form" style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <input name="name" placeholder="Nama skill (cth: Astro)" required />
+        <input name="category" placeholder="Kategori (cth: Antarmuka)" required />
+        <input name="sort_order" type="number" value="0" style="width: 80px;" />
+        <button type="submit">Tambah Skill</button>
+      </form>
+      <ul id="skills-list" style="display: grid; gap: 0.5rem; padding: 0; list-style: none;"></ul>
+    </section>
+
+    <section id="tab-journeys" class="tab-panel" hidden>
+      <h2>Journey</h2>
+      <form id="journey-form" style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <input name="period" placeholder="Periode (2025—Sekarang)" required />
+          <input name="organization" placeholder="Tempat / Organisasi" required />
+          <input name="sort_order" type="number" value="0" style="width: 80px;" />
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <input name="title_id" placeholder="Judul (ID)" required style="flex: 1;" />
+          <input name="title_en" placeholder="Title (EN)" style="flex: 1;" />
+        </div>
+        <textarea name="description_id" placeholder="Deskripsi (ID)" rows="2"></textarea>
+        <textarea name="description_en" placeholder="Description (EN)" rows="2"></textarea>
+        <button type="submit" style="justify-self: start;">Tambah Journey</button>
+      </form>
+      <ul id="journeys-list" style="display: grid; gap: 0.5rem; padding: 0; list-style: none;"></ul>
+    </section>
+
+    <section id="tab-projects" class="tab-panel" hidden>
+      <h2>Projects</h2>
+      <form id="project-form" style="display: grid; gap: 0.5rem; margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <input name="slug" placeholder="slug-project" required />
+          <input name="title" placeholder="Nama Project" required />
+          <input name="tech_stack" placeholder="Tech stack (pisah koma)" />
+          <input name="sort_order" type="number" value="0" style="width: 80px;" />
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <input name="live_url" placeholder="Live URL (opsional)" style="flex: 1;" />
+          <input name="repo_url" placeholder="Repo URL (opsional)" style="flex: 1;" />
+          <label style="display: flex; align-items: center; gap: 0.25rem;">
+            <input name="is_featured" type="checkbox" /> Featured
+          </label>
+        </div>
+        <textarea name="description_id" placeholder="Deskripsi (ID)" rows="2"></textarea>
+        <textarea name="description_en" placeholder="Description (EN)" rows="2"></textarea>
+        <div>
+          <label>Upload Gambar (PNG/JPG/WebP, maks 2MB): </label>
+          <input id="project-image-input" type="file" accept="image/png,image/jpeg,image/webp" />
+          <input name="r2_key" type="hidden" />
+          <span id="upload-status"></span>
+        </div>
+        <button type="submit" style="justify-self: start;">Simpan Project</button>
+      </form>
+      <ul id="projects-list" style="display: grid; gap: 0.75rem; padding: 0; list-style: none;"></ul>
+    </section>
+  </main>
+
+  <style>
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    input, textarea, button {
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #64748b;
+      font: inherit;
+    }
+    button[type="submit"] {
+      background: #2563eb;
+      color: #fff;
+      border-color: #2563eb;
+      cursor: pointer;
+    }
+    .row-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem;
+      border: 1px solid #64748b44;
+      border-radius: 8px;
+      gap: 1rem;
+    }
+  </style>
+
+  <script>
+    const statusEl = document.getElementById("status-msg")!;
+    const setStatus = (msg: string) => {
+      statusEl.textContent = msg;
+      setTimeout(() => { statusEl.textContent = ""; }, 3000);
+    };
+
+    document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll<HTMLElement>(".tab-panel").forEach((p) => (p.hidden = true));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`)!.hidden = false;
+      });
+    });
+
+    async function loadSettings() {
+      const items = await (await fetch("/api/admin/settings")).json();
+      const form = document.getElementById("settings-form") as HTMLFormElement;
+      form.innerHTML = items
+        .map(
+          (item: { key: string; value_id: string; value_en: string }) => `
+          <div style="display: grid; gap: 0.25rem; border-bottom: 1px solid #64748b33; padding-bottom: 0.75rem;">
+            <strong>${item.key}</strong>
+            <textarea data-key="${item.key}" data-lang="id" rows="2">${item.value_id}</textarea>
+            <textarea data-key="${item.key}" data-lang="en" rows="2">${item.value_en}</textarea>
+          </div>`,
+        )
+        .join("") + `<button type="submit" style="justify-self: start;">Simpan Settings</button>`;
+
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const payload = items.map((item: { key: string }) => ({
+          key: item.key,
+          value_id: (form.querySelector(`[data-key="${item.key}"][data-lang="id"]`) as HTMLTextAreaElement).value,
+          value_en: (form.querySelector(`[data-key="${item.key}"][data-lang="en"]`) as HTMLTextAreaElement).value,
+        }));
+        await fetch("/api/admin/settings", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items: payload }),
+        });
+        setStatus("Settings tersimpan");
+      };
+    }
+
+    async function loadSkills() {
+      const items = await (await fetch("/api/admin/skills")).json();
+      const list = document.getElementById("skills-list")!;
+      list.innerHTML = items
+        .map(
+          (s: { id: number; name: string; category: string }) =>
+            `<li class="row-card"><span><strong>${s.name}</strong> (${s.category})</span><button data-del="${s.id}">Hapus</button></li>`,
+        )
+        .join("");
+      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
+        btn.onclick = async () => {
+          await fetch(`/api/admin/skills?id=${btn.dataset.del}`, { method: "DELETE" });
+          loadSkills();
+        };
+      });
+    }
+
+    (document.getElementById("skill-form") as HTMLFormElement).onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target as HTMLFormElement);
+      await fetch("/api/admin/skills", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fd)),
+      });
+      (e.target as HTMLFormElement).reset();
+      loadSkills();
+      setStatus("Skill ditambahkan");
+    };
+
+    async function loadJourneys() {
+      const items = await (await fetch("/api/admin/journeys")).json();
+      const list = document.getElementById("journeys-list")!;
+      list.innerHTML = items
+        .map(
+          (j: { id: number; period: string; title_id: string; organization: string }) =>
+            `<li class="row-card"><span><strong>${j.period}</strong> — ${j.title_id} (${j.organization})</span><button data-del="${j.id}">Hapus</button></li>`,
+        )
+        .join("");
+      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
+        btn.onclick = async () => {
+          await fetch(`/api/admin/journeys?id=${btn.dataset.del}`, { method: "DELETE" });
+          loadJourneys();
+        };
+      });
+    }
+
+    (document.getElementById("journey-form") as HTMLFormElement).onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target as HTMLFormElement);
+      await fetch("/api/admin/journeys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(fd)),
+      });
+      (e.target as HTMLFormElement).reset();
+      loadJourneys();
+      setStatus("Journey ditambahkan");
+    };
+
+    const imgInput = document.getElementById("project-image-input") as HTMLInputElement;
+    const uploadStatus = document.getElementById("upload-status")!;
+    imgInput.onchange = async () => {
+      if (!imgInput.files?.[0]) return;
+      uploadStatus.textContent = "Uploading...";
+      const fd = new FormData();
+      fd.append("file", imgInput.files[0]);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok) {
+        (document.querySelector('#project-form [name="r2_key"]') as HTMLInputElement).value = data.key;
+        uploadStatus.textContent = `Uploaded: ${data.key}`;
+      } else {
+        uploadStatus.textContent = data.error || "Upload gagal";
+      }
+    };
+
+    async function loadProjects() {
+      const items = await (await fetch("/api/admin/projects")).json();
+      const list = document.getElementById("projects-list")!;
+      list.innerHTML = items
+        .map(
+          (p: { id: number; title: string; slug: string; is_featured: number }) =>
+            `<li class="row-card"><span><strong>${p.title}</strong> (/${p.slug}) ${p.is_featured ? "★ Featured" : ""}</span><button data-del="${p.id}">Hapus</button></li>`,
+        )
+        .join("");
+      list.querySelectorAll<HTMLButtonElement>("[data-del]").forEach((btn) => {
+        btn.onclick = async () => {
+          await fetch(`/api/admin/projects?id=${btn.dataset.del}`, { method: "DELETE" });
+          loadProjects();
+        };
+      });
+    }
+
+    (document.getElementById("project-form") as HTMLFormElement).onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target as HTMLFormElement);
+      const r2Key = String(fd.get("r2_key") || "");
+      await fetch("/api/admin/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug: fd.get("slug"),
+          title: fd.get("title"),
+          tech_stack: String(fd.get("tech_stack") || "")
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          live_url: fd.get("live_url"),
+          repo_url: fd.get("repo_url"),
+          is_featured: fd.get("is_featured") === "on",
+          sort_order: Number(fd.get("sort_order") || 0),
+          description_id: fd.get("description_id"),
+          description_en: fd.get("description_en"),
+          images: r2Key ? [{ r2_key: r2Key, is_primary: true }] : [],
+        }),
+      });
+      (e.target as HTMLFormElement).reset();
+      uploadStatus.textContent = "";
+      loadProjects();
+      setStatus("Project disimpan");
+    };
+
+    loadSettings();
+    loadSkills();
+    loadJourneys();
+    loadProjects();
+  </script>
+</BaseLayout>

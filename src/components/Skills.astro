@@ -1,12 +1,30 @@
 ---
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
+
+const skillGroups =
+  data?.skills && data.skills.length > 0
+    ? Object.entries(
+        data.skills.reduce<Record<string, string[]>>((acc, s) => {
+          const cat = s.category || "Core";
+          if (!acc[cat]) acc[cat] = [];
+          acc[cat].push(s.name);
+          return acc;
+        }, {}),
+      ).map(([title, technologies]) => ({
+        title,
+        technologies,
+        description: "",
+      }))
+    : t.skills.groups;
 ---
 
 <section id="skill" class="skills section" aria-labelledby="skills-title">
@@ -21,7 +39,7 @@ const t = getTranslations(lang);
 
     <div class="skills__groups">
       {
-        t.skills.groups.map((group) => (
+        skillGroups.map((group) => (
           <div class="skills__group">
             <h3>{group.title}</h3>
             <ul class="skills__technologies" role="list">

@@ -8,17 +8,20 @@ import FeaturedProjects from "../../components/FeaturedProjects.astro";
 import AdditionalProjects from "../../components/AdditionalProjects.astro";
 import Journey from "../../components/Journey.astro";
 import Contact from "../../components/Contact.astro";
+import { getPortfolioData } from "../../lib/portfolio";
+
+const data = await getPortfolioData(Astro.locals.runtime?.env?.DB, "en");
 ---
 
 <BaseLayout lang="en">
   <main id="main-content">
-    <Hero lang="en" />
+    <Hero lang="en" data={data} />
     <Highlights lang="en" />
-    <About lang="en" />
-    <Skills lang="en" />
-    <FeaturedProjects lang="en" />
-    <AdditionalProjects lang="en" />
-    <Journey lang="en" />
-    <Contact lang="en" />
+    <About lang="en" data={data} />
+    <Skills lang="en" data={data} />
+    <FeaturedProjects lang="en" data={data} />
+    <AdditionalProjects lang="en" data={data} />
+    <Journey lang="en" data={data} />
+    <Contact lang="en" data={data} />
   </main>
 </BaseLayout>

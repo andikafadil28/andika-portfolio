@@ -1,12 +1,23 @@
 ---
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
+const journeyItems =
+  data?.journeys && data.journeys.length > 0
+    ? data.journeys.map((j) => ({
+        period: j.period,
+        title: j.title,
+        place: j.organization,
+        description: j.description,
+      }))
+    : t.journey.items;
 ---
 
 <section
@@ -26,7 +37,7 @@ const t = getTranslations(lang);
 
     <ol class="journey__timeline" role="list">
       {
-        t.journey.items.map((item) => (
+        journeyItems.map((item) => (
           <li>
             <p class="journey__period">{item.period}</p>
             <article>

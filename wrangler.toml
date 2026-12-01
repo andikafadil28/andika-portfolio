@@ -1,0 +1,12 @@
+name = "andika-portfolio"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "andika-portfolio-db"
+database_id = "17e3b30b-d19e-4fbf-83d8-ec13d79a4f48"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "andika-portfolio-media"

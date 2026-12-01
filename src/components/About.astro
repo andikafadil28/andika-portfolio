@@ -1,23 +1,30 @@
 ---
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
+const aboutTitle = data?.settings?.about_title || t.about.title;
+const aboutParagraphs =
+  data?.settings?.about_p1 || data?.settings?.about_p2
+    ? [data.settings.about_p1, data.settings.about_p2].filter(Boolean)
+    : t.about.paragraphs;
 ---
 
 <section id="tentang" class="about section" aria-labelledby="about-title">
   <div class="about__inner container">
     <header class="about__header">
       <p>{t.about.eyebrow}</p>
-      <h2 id="about-title">{t.about.title}</h2>
+      <h2 id="about-title">{aboutTitle}</h2>
     </header>
 
     <div class="about__copy">
-      {t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      {aboutParagraphs.map((paragraph) => <p>{paragraph}</p>)}
     </div>
   </div>
 </section>

@@ -1,11 +1,13 @@
 ---
 import { getTranslations, type Language } from "../i18n/translations";
+import type { PortfolioData } from "../lib/portfolio";
 
 interface Props {
   lang: Language;
+  data?: PortfolioData | null;
 }
 
-const { lang } = Astro.props;
+const { lang, data } = Astro.props;
 const t = getTranslations(lang);
 
 const contacts = [
@@ -36,8 +38,8 @@ const contacts = [
       <p>{t.contact.eyebrow}</p>
 
       <div>
-        <h2 id="contact-title">{t.contact.title}</h2>
-        <p>{t.contact.intro}</p>
+        <h2 id="contact-title">{data?.settings?.contact_title || t.contact.title}</h2>
+        <p>{data?.settings?.contact_intro || t.contact.intro}</p>
       </div>
     </header>
 
