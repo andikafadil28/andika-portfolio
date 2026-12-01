@@ -123,6 +123,19 @@ export const PUT: APIRoute = async ({ request, locals }) => {
     .run();
 
   if (Array.isArray(body.images)) {
+    const bucket = env.BUCKET;
+    const { results: oldImages } = await db
+      .prepare("SELECT r2_key FROM project_images WHERE project_id = ?")
+      .bind(body.id)
+      .all();
+    const retainedKeys = new Set(body.images.map((image) => image.r2_key));
+
+    for (const image of oldImages) {
+      if (image.r2_key && !retainedKeys.has(String(image.r2_key))) {
+        await bucket.delete(String(image.r2_key));
+      }
+    }
+
     await db.prepare("DELETE FROM project_images WHERE project_id = ?").bind(body.id).run();
     if (body.images.length > 0) {
       const stmts = body.images.map((img, idx) =>
